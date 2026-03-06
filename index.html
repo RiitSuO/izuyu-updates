@@ -1353,7 +1353,7 @@ select.inp { cursor:pointer; }
       <div class="home-hero">
         <div class="hero-greeting" id="hero-greeting">Good morning</div>
         <div class="hero-date" id="hero-date"></div>
-        <div style="display:inline-block;margin-top:0.4rem;font-size:0.65rem;background:rgba(79,142,247,0.15);color:var(--accent);padding:2px 10px;border-radius:20px;border:1px solid rgba(79,142,247,0.3)">✨ v1.4 — Update manager live!</div>
+        <div style="display:inline-block;margin-top:0.4rem;font-size:0.65rem;background:rgba(79,142,247,0.15);color:var(--accent);padding:2px 10px;border-radius:20px;border:1px solid rgba(79,142,247,0.3)">✨ v1.5 — Update manager live!</div>
       </div>
 
       <!-- Swipeable Banner -->
@@ -1700,7 +1700,7 @@ select.inp { cursor:pointer; }
           <div style="width:40px;height:40px;border-radius:12px;background:rgba(79,142,247,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📱</div>
           <div>
             <div style="font-size:0.85rem;font-weight:600">Current Version</div>
-            <div style="font-size:0.72rem;color:var(--text3);margin-top:2px" id="current-version">v1.4</div>
+            <div style="font-size:0.72rem;color:var(--text3);margin-top:2px" id="current-version">v1.5</div>
           </div>
           <div style="margin-left:auto">
             <div style="font-size:0.65rem;background:rgba(62,207,142,0.15);color:var(--green);padding:3px 10px;border-radius:20px;border:1px solid rgba(62,207,142,0.3)">Up to date</div>
@@ -2745,34 +2745,15 @@ function applyUpdate() {
   if (!pendingUpdateContent) return;
 
   const btn = document.querySelector('[onclick="applyUpdate()"]');
-  if (btn) { btn.textContent = '⏳ Saving update...'; btn.disabled = true; }
+  if (btn) { btn.textContent = '⏳ Applying...'; btn.disabled = true; }
 
-  const req = indexedDB.open('IzuyuHoneDB', 1);
-  req.onupgradeneeded = e => e.target.result.createObjectStore('app');
-  req.onsuccess = e => {
-    const db = e.target.result;
-    const tx = db.transaction('app', 'readwrite');
-    tx.objectStore('app').put(pendingUpdateContent, 'latest_app');
-    tx.oncomplete = () => {
-      showToast('Update saved! Restarting... 🚀');
-      setTimeout(() => {
-        try {
-          const top = window.top || window.parent || window;
-          top.location.replace(top.location.href.split('?')[0] + '?updated=' + Date.now());
-        } catch(e) {
-          window.location.replace(window.location.href.split('?')[0] + '?updated=' + Date.now());
-        }
-      }, 1500);
-    };
-    tx.onerror = () => {
-      showToast('Save failed. Try again.');
-      if (btn) { btn.textContent = '🚀 Apply Update & Restart'; btn.disabled = false; }
-    };
-  };
-  req.onerror = () => {
-    showToast('Database error. Try again.');
-    if (btn) { btn.textContent = '🚀 Apply Update & Restart'; btn.disabled = false; }
-  };
+  showToast('Applying update... 🚀');
+
+  setTimeout(() => {
+    document.open('text/html', 'replace');
+    document.write(pendingUpdateContent);
+    document.close();
+  }, 800);
 }
 
 function cancelUpdate() {
