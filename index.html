@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080a0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Izuyu Hone">
+<meta name="application-name" content="Izuyu Hone">
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Izuyu%20Hone%22%2C%22short_name%22%3A%22Izuyu%20Hone%22%2C%22description%22%3A%22Personal%20Life%20Management%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23080a0f%22%2C%22theme_color%22%3A%22%23080a0f%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'80'%2520fill%3D'%2523080a0f'%2F%253E%253Ctext%2520y%3D'.9em'%2520font-size%3D'420'%2520x%3D'50'%253E%25E7%2594%259F%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<title>Izuyu Hone · 生活</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080a0f;
+  --bg2: #0d1017;
+  --bg3: #131720;
+  --bg4: #1a1f2e;
+  --surface: #1e2433;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8eaf0;
+  --text2: #8892a4;
+  --text3: #4a5568;
+  --accent: #4f8ef7;
+  --accent2: #7c6af7;
+  --green: #3ecf8e;
+  --red: #f7604f;
+  --gold: #f0b429;
+  --pink: #f76da8;
+  --glow: rgba(79,142,247,0.15);
+  --glow2: rgba(124,106,247,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; width:100%; overflow:hidden; overscroll-behavior:none; }
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:1000;
+  opacity:0.4;
+}
+
+/* ─── APP SHELL ─── */
+.shell { display:flex; flex-direction:column; height:100%; width:100%; position:relative; overflow:hidden; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,10,15,0.9);
+  backdrop-filter: blur(20px);
+  flex-shrink:0;
+  z-index:50;
+}
+
+.menu-btn {
+  width:38px; height:38px;
+  display:flex; flex-direction:column; justify-content:center; gap:5px;
+  background:none; border:none; cursor:pointer; padding:6px;
+  border-radius:8px; transition:background 0.2s;
+}
+.menu-btn:hover { background: var(--surface); }
+.menu-btn span {
+  display:block; height:1.5px; background:var(--text2);
+  transition:all 0.3s; border-radius:2px;
+}
+.menu-btn span:nth-child(1) { width:20px; }
+.menu-btn span:nth-child(2) { width:14px; }
+.menu-btn span:nth-child(3) { width:17px; }
+
+.topbar-center {
+  text-align:center;
+}
+
+.app-title {
+  font-family:'Outfit', sans-serif;
+  font-size:1rem;
+  font-weight:800;
+  letter-spacing:0.08em;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.page-subtitle {
+  font-family:'Noto Serif JP', serif;
+  font-size:0.6rem;
+  color:var(--text3);
+  letter-spacing:0.2em;
+  margin-top:1px;
+}
+
+#mini-clock {
+  font-family:'Outfit', sans-serif;
+  font-size:0.9rem;
+  font-weight:600;
+  color:var(--text2);
+  letter-spacing:0.05em;
+}
+
+/* ─── PROFILE AVATAR (topbar) ─── */
+.profile-avatar-btn {
+  width:36px; height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  border:2px solid rgba(79,142,247,0.4);
+  cursor:pointer;
+  overflow:hidden;
+  flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Outfit', sans-serif;
+  font-size:0.85rem;
+  font-weight:700;
+  color:white;
+  transition:border-color 0.2s;
+}
+.profile-avatar-btn:hover { border-color:var(--accent); }
+.profile-avatar-btn img { width:100%; height:100%; object-fit:cover; }
+
+/* ─── PROFILE PAGE ─── */
+.profile-hero {
+  display:flex; flex-direction:column; align-items:center;
+  padding:2rem 1rem 1.5rem;
+  text-align:center;
+}
+
+.profile-pic-wrap {
+  position:relative; width:100px; height:100px; margin-bottom:1rem;
+}
+
+.profile-pic {
+  width:100px; height:100px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  border:3px solid rgba(79,142,247,0.3);
+  overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.5rem; font-weight:800; color:white;
+  font-family:'Outfit', sans-serif;
+}
+
+.profile-pic img { width:100%; height:100%; object-fit:cover; }
+
+.profile-pic-edit {
+  position:absolute; bottom:2px; right:2px;
+  width:28px; height:28px;
+  background:var(--accent);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem;
+  cursor:pointer;
+  border:2px solid var(--bg);
+  transition:opacity 0.2s;
+}
+.profile-pic-edit:hover { opacity:0.85; }
+
+.profile-name-display {
+  font-family:'Outfit', sans-serif;
+  font-size:1.5rem; font-weight:800;
+  color:var(--text);
+  margin-bottom:0.3rem;
+}
+
+.profile-bio-display {
+  font-size:0.83rem; color:var(--text2);
+  line-height:1.6; max-width:280px;
+}
+
+.profile-joined {
+  font-size:0.65rem; color:var(--text3);
+  margin-top:0.5rem; letter-spacing:0.1em;
+}
+
+.profile-stats-row {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:0.7rem; margin-bottom:1rem;
+}
+
+.pstat {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:0.9rem 0.5rem;
+  text-align:center;
+}
+
+.pstat-val {
+  font-family:'Outfit', sans-serif;
+  font-size:1.4rem; font-weight:800;
+  color:var(--text);
+}
+
+.pstat-lbl {
+  font-size:0.58rem; color:var(--text3);
+  margin-top:2px; letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+
+/* ─── DRAWER OVERLAY ─── */
+.drawer-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(4px);
+  z-index:200;
+  opacity:0; pointer-events:none;
+  transition:opacity 0.3s;
+}
+.drawer-overlay.open { opacity:1; pointer-events:all; }
+
+/* ─── DRAWER ─── */
+.drawer {
+  position:fixed;
+  top:0; left:0; bottom:0;
+  width:75vw; max-width:300px;
+  background: var(--bg2);
+  border-right:1px solid var(--border2);
+  z-index:300;
+  transform:translateX(-100%);
+  transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  display:flex; flex-direction:column;
+}
+.drawer.open { transform:translateX(0); }
+
+.drawer-header {
+  padding:2rem 1.5rem 1.5rem;
+  border-bottom:1px solid var(--border);
+}
+
+.drawer-app-name {
+  font-family:'Outfit', sans-serif;
+  font-size:1.5rem;
+  font-weight:800;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.drawer-tagline {
+  font-family:'Noto Serif JP', serif;
+  font-size:0.68rem;
+  color:var(--text3);
+  letter-spacing:0.2em;
+  margin-top:0.3rem;
+}
+
+.drawer-date {
+  font-size:0.72rem;
+  color:var(--text2);
+  margin-top:0.8rem;
+  letter-spacing:0.05em;
+}
+
+.drawer-nav { flex:1; padding:1rem 0; overflow-y:auto; }
+
+.nav-section-label {
+  font-size:0.58rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--text3);
+  padding:0.8rem 1.5rem 0.4rem;
+}
+
+.nav-item {
+  display:flex; align-items:center; gap:1rem;
+  padding:0.85rem 1.5rem;
+  cursor:pointer;
+  transition:all 0.2s;
+  border-left:3px solid transparent;
+  position:relative;
+}
+
+.nav-item:hover { background:rgba(255,255,255,0.03); }
+
+.nav-item.active {
+  background:rgba(79,142,247,0.08);
+  border-left-color:var(--accent);
+}
+
+.nav-icon {
+  width:36px; height:36px;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem;
+  background:var(--surface);
+  flex-shrink:0;
+  transition:all 0.2s;
+}
+
+.nav-item.active .nav-icon { background:rgba(79,142,247,0.15); }
+
+.nav-text { flex:1; }
+.nav-label { font-size:0.88rem; font-weight:500; color:var(--text); }
+.nav-jp { font-family:'Noto Serif JP', serif; font-size:0.6rem; color:var(--text3); margin-top:1px; }
+.nav-item.active .nav-label { color:var(--accent); }
+
+.nav-badge {
+  font-size:0.65rem;
+  background:var(--accent);
+  color:white;
+  border-radius:10px;
+  padding:1px 7px;
+  font-weight:600;
+}
+
+.drawer-footer {
+  padding:1.2rem 1.5rem;
+  border-top:1px solid var(--border);
+}
+
+.export-btn {
+  width:100%;
+  padding:0.7rem;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:10px;
+  color:var(--text2);
+  font-size:0.78rem;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:0.5rem;
+  transition:all 0.2s;
+  font-family:'DM Sans', sans-serif;
+}
+.export-btn:hover { background:var(--bg4); color:var(--text); }
+
+/* ─── PAGES ─── */
+.pages { flex:1; overflow:hidden; position:relative; }
+
+.page {
+  position:absolute; inset:0;
+  overflow-y:auto;
+  padding:1.2rem 1rem 3rem;
+  opacity:0; transform:translateX(20px);
+  pointer-events:none;
+  transition:opacity 0.3s, transform 0.3s;
+}
+.page.active { opacity:1; transform:translateX(0); pointer-events:all; }
+
+/* ─── CARDS ─── */
+.card {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.2rem;
+  margin-bottom:1rem;
+  position:relative;
+  overflow:hidden;
+  animation:fadeUp 0.4s ease both;
+}
+
+.card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+
+.card-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:1rem;
+}
+
+.card-title {
+  font-family:'Outfit', sans-serif;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--text2);
+}
+
+.card-jp {
+  font-family:'Noto Serif JP', serif;
+  font-size:0.6rem;
+  color:var(--text3);
+  letter-spacing:0.15em;
+}
+
+.card-action {
+  font-size:0.72rem;
+  color:var(--accent);
+  cursor:pointer;
+  letter-spacing:0.05em;
+  background:none; border:none;
+  font-family:'DM Sans', sans-serif;
+}
+
+/* ─── HOME PAGE ─── */
+.home-hero {
+  padding:0.5rem 0 1rem;
+  margin-bottom:0.5rem;
+}
+
+.hero-greeting {
+  font-family:'Outfit', sans-serif;
+  font-size:1.4rem;
+  font-weight:800;
+  line-height:1.2;
+  background:linear-gradient(135deg, var(--text) 60%, var(--text2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-date {
+  font-size:0.78rem;
+  color:var(--text3);
+  margin-top:0.4rem;
+  letter-spacing:0.08em;
+}
+
+/* Summary rings */
+.summary-rings {
+  display:grid;
+  grid-template-columns:repeat(3,1fr); width:100%;
+  gap:0.7rem;
+  margin-bottom:1rem;
+}
+
+.ring-card {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1rem 0.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  animation:fadeUp 0.4s ease both;
+}
+
+.ring-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:2px;
+  border-radius:2px;
+}
+
+.ring-card.blue::after { background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+.ring-card.green::after { background:linear-gradient(90deg,var(--green),#2ecc71); }
+.ring-card.gold::after { background:linear-gradient(90deg,var(--gold),#e67e22); }
+
+.ring-wrap { width:56px; height:56px; position:relative; margin:0 auto 0.5rem; }
+.ring-wrap svg { transform:rotate(-90deg); }
+.ring-bg-c { fill:none; stroke:var(--bg4); stroke-width:5; }
+.ring-fill-c { fill:none; stroke-width:5; stroke-linecap:round; transition:stroke-dashoffset 1s ease; }
+.ring-val {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Outfit', sans-serif; font-size:0.82rem; font-weight:800;
+  color:var(--text);
+}
+.ring-name { font-size:0.58rem; letter-spacing:0.15em; color:var(--text3); text-transform:uppercase; }
+
+/* Quick stats row */
+.quick-stats {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:0.7rem; margin-bottom:1rem;
+}
+
+.qstat {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1rem;
+  display:flex; align-items:center; gap:0.8rem;
+  animation:fadeUp 0.4s ease both;
+}
+
+.qstat-icon {
+  width:40px; height:40px;
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem;
+  flex-shrink:0;
+}
+
+.qstat-icon.blue { background:rgba(79,142,247,0.12); }
+.qstat-icon.green { background:rgba(62,207,142,0.12); }
+.qstat-icon.gold { background:rgba(240,180,41,0.12); }
+.qstat-icon.red { background:rgba(247,96,79,0.12); }
+
+.qstat-val { font-family:'Outfit', sans-serif; font-size:1.3rem; font-weight:800; line-height:1; }
+.qstat-lbl { font-size:0.65rem; color:var(--text3); margin-top:2px; letter-spacing:0.05em; }
+
+/* ─── HABITS ─── */
+.habit-item {
+  display:flex; align-items:center; gap:0.9rem;
+  padding:0.85rem 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+
+.habit-item:last-child { border-bottom:none; }
+
+.hcheck {
+  width:24px; height:24px;
+  border:2px solid var(--border2);
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  transition:all 0.25s;
+}
+
+.habit-item.done .hcheck {
+  background:var(--green);
+  border-color:var(--green);
+  box-shadow:0 0 12px rgba(62,207,142,0.3);
+}
+
+.hcheck-svg { display:none; }
+.habit-item.done .hcheck-svg { display:block; }
+
+.habit-icon { font-size:1.1rem; }
+
+.habit-body { flex:1; }
+.habit-name { font-size:0.88rem; font-weight:500; transition:color 0.2s; }
+.habit-item.done .habit-name { color:var(--text3); text-decoration:line-through; }
+.habit-streak { font-size:0.65rem; color:var(--text3); margin-top:1px; }
+
+.habit-add-row {
+  display:flex; gap:0.5rem; margin-top:1rem;
+}
+
+/* ─── TASKS ─── */
+.task-item {
+  display:flex; align-items:flex-start; gap:0.8rem;
+  padding:0.9rem;
+  background:var(--bg4);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:0.6rem;
+  cursor:pointer;
+  transition:all 0.2s;
+  animation:fadeUp 0.3s ease;
+}
+
+.task-item:hover { border-color:var(--border2); }
+
+.tcheck {
+  width:22px; height:22px;
+  border:2px solid var(--border2);
+  border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  margin-top:1px;
+  transition:all 0.25s;
+}
+
+.task-item.done .tcheck { background:var(--green); border-color:var(--green); }
+
+.task-body { flex:1; }
+.task-text { font-size:0.88rem; font-weight:500; line-height:1.4; }
+.task-item.done .task-text { color:var(--text3); text-decoration:line-through; }
+.task-meta { font-size:0.62rem; color:var(--text3); margin-top:4px; display:flex; gap:0.5rem; align-items:center; }
+
+.priority-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.p-high { background:var(--red); }
+.p-med  { background:var(--gold); }
+.p-low  { background:var(--green); }
+
+.task-del { color:var(--text3); opacity:0; transition:opacity 0.2s; font-size:0.85rem; padding:2px 4px; cursor:pointer; }
+.task-item:hover .task-del { opacity:0.6; }
+
+.goal-item {
+  padding:0.9rem;
+  background:var(--bg4);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:0.6rem;
+  animation:fadeUp 0.3s ease;
+}
+
+.goal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; }
+.goal-name { font-size:0.88rem; font-weight:500; }
+.goal-pct { font-family:'Outfit', sans-serif; font-size:0.78rem; font-weight:700; color:var(--accent); }
+.goal-bar { height:4px; background:var(--surface); border-radius:2px; overflow:hidden; }
+.goal-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width 0.8s ease; }
+.goal-meta { font-size:0.62rem; color:var(--text3); margin-top:0.4rem; }
+
+/* ─── JOURNAL ─── */
+.mood-grid {
+  display:flex; justify-content:space-between; margin-bottom:1rem;
+}
+
+.mood-opt {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:0.3rem;
+  padding:0.6rem 0.3rem;
+  border:1.5px solid transparent;
+  border-radius:12px;
+  cursor:pointer;
+  transition:all 0.2s;
+  background:none;
+}
+
+.mood-opt:hover { background:rgba(255,255,255,0.04); }
+.mood-opt.active { border-color:var(--accent); background:rgba(79,142,247,0.08); }
+.mood-em { font-size:1.5rem; }
+.mood-lbl { font-size:0.58rem; color:var(--text3); letter-spacing:0.05em; }
+.mood-opt.active .mood-lbl { color:var(--accent); }
+
+.journal-input {
+  width:100%;
+  background:var(--bg4);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:0.9rem;
+  color:var(--text);
+  font-family:'DM Sans', sans-serif;
+  font-size:0.88rem;
+  line-height:1.8;
+  resize:none;
+  outline:none;
+  height:130px;
+  transition:border-color 0.2s;
+}
+
+.journal-input::placeholder { color:var(--text3); }
+.journal-input:focus { border-color:var(--border2); }
+
+.ai-reflect-btn {
+  width:100%; margin-top:0.8rem;
+  padding:0.8rem;
+  background:linear-gradient(135deg, rgba(79,142,247,0.15), rgba(124,106,247,0.15));
+  border:1px solid rgba(79,142,247,0.25);
+  border-radius:12px;
+  color:var(--accent);
+  font-family:'DM Sans', sans-serif;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:0.05em;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:0.5rem;
+  transition:all 0.2s;
+}
+
+.ai-reflect-btn:hover { background:linear-gradient(135deg,rgba(79,142,247,0.25),rgba(124,106,247,0.25)); }
+.ai-reflect-btn:disabled { opacity:0.5; cursor:not-allowed; }
+
+.ai-box {
+  margin-top:0.8rem;
+  padding:1rem;
+  background:rgba(79,142,247,0.06);
+  border:1px solid rgba(79,142,247,0.15);
+  border-radius:12px;
+  font-size:0.83rem;
+  line-height:1.8;
+  color:var(--text2);
+  display:none;
+  animation:fadeUp 0.4s ease;
+}
+.ai-box.show { display:block; }
+
+.thinking { display:flex; gap:5px; align-items:center; padding:0.3rem 0; }
+.dot { width:5px; height:5px; border-radius:50%; background:var(--accent); animation:blink 1.2s ease infinite; }
+.dot:nth-child(2) { animation-delay:0.2s; }
+.dot:nth-child(3) { animation-delay:0.4s; }
+@keyframes blink { 0%,100%{opacity:0.2;transform:scale(0.8)} 50%{opacity:1;transform:scale(1)} }
+
+/* ─── FINANCE ─── */
+.balance-hero {
+  text-align:center;
+  padding:0.5rem 0 1.2rem;
+}
+
+.balance-label { font-size:0.68rem; color:var(--text3); letter-spacing:0.25em; text-transform:uppercase; }
+
+.balance-amount {
+  font-family:'Outfit', sans-serif;
+  font-size:2.8rem;
+  font-weight:800;
+  margin-top:0.3rem;
+  background:linear-gradient(135deg, var(--green), #2ecc71);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.balance-sub { font-size:0.72rem; color:var(--text3); margin-top:0.2rem; }
+
+.fin-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-bottom:1rem; }
+
+.fin-stat {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1rem;
+}
+
+.fin-stat-val { font-family:'Outfit', sans-serif; font-size:1.3rem; font-weight:800; }
+.fin-stat-val.income { color:var(--green); }
+.fin-stat-val.expense { color:var(--red); }
+.fin-stat-lbl { font-size:0.62rem; color:var(--text3); margin-top:2px; letter-spacing:0.05em; }
+
+.expense-item {
+  display:flex; align-items:center; gap:0.8rem;
+  padding:0.8rem 0;
+  border-bottom:1px solid var(--border);
+}
+
+.expense-item:last-child { border-bottom:none; }
+
+.exp-icon {
+  width:38px; height:38px;
+  border-radius:12px;
+  background:var(--bg4);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem;
+  flex-shrink:0;
+}
+
+.exp-body { flex:1; }
+.exp-name { font-size:0.85rem; font-weight:500; }
+.exp-cat { font-size:0.62rem; color:var(--text3); margin-top:1px; }
+.exp-amount { font-family:'Outfit', sans-serif; font-size:0.9rem; font-weight:700; }
+.exp-amount.out { color:var(--red); }
+.exp-amount.in  { color:var(--green); }
+
+.savings-item {
+  padding:0.9rem;
+  background:var(--bg4);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:0.6rem;
+}
+
+.sav-header { display:flex; justify-content:space-between; margin-bottom:0.6rem; }
+.sav-name { font-size:0.88rem; font-weight:500; }
+.sav-pct { font-family:'Outfit', sans-serif; font-size:0.78rem; font-weight:700; color:var(--gold); }
+.sav-bar { height:5px; background:var(--surface); border-radius:3px; overflow:hidden; margin-bottom:0.4rem; }
+.sav-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--gold),#e67e22); transition:width 0.8s; }
+.sav-amounts { font-size:0.65rem; color:var(--text3); }
+
+/* ─── HEALTH ─── */
+.health-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-bottom:1rem; }
+
+.health-card {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1rem;
+  position:relative;
+  overflow:hidden;
+}
+
+.health-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:2px;
+}
+
+.health-card.water::after { background:linear-gradient(90deg, #3498db, #2ecc71); }
+.health-card.sleep::after { background:linear-gradient(90deg, var(--accent2), var(--pink)); }
+.health-card.weight::after { background:linear-gradient(90deg, var(--gold), #e67e22); }
+.health-card.cal::after { background:linear-gradient(90deg, var(--red), var(--gold)); }
+
+.hcard-icon { font-size:1.4rem; margin-bottom:0.5rem; }
+.hcard-val { font-family:'Outfit', sans-serif; font-size:1.4rem; font-weight:800; line-height:1; }
+.hcard-unit { font-size:0.62rem; color:var(--text3); margin-top:2px; }
+.hcard-lbl { font-size:0.65rem; color:var(--text3); margin-top:0.4rem; letter-spacing:0.08em; text-transform:uppercase; }
+
+.water-bubbles {
+  display:flex; gap:4px; flex-wrap:wrap; margin-top:0.5rem;
+}
+
+.bubble {
+  width:20px; height:20px;
+  border-radius:50%;
+  border:1.5px solid var(--border2);
+  cursor:pointer;
+  transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem;
+}
+
+.bubble.filled { background:rgba(52,152,219,0.3); border-color:#3498db; }
+
+.workout-item {
+  display:flex; align-items:center; gap:0.8rem;
+  padding:0.8rem 0;
+  border-bottom:1px solid var(--border);
+}
+
+.workout-item:last-child { border-bottom:none; }
+.workout-icon { font-size:1.1rem; }
+.workout-body { flex:1; }
+.workout-name { font-size:0.85rem; font-weight:500; }
+.workout-meta { font-size:0.62rem; color:var(--text3); margin-top:1px; }
+.workout-del { color:var(--text3); opacity:0; transition:opacity 0.2s; cursor:pointer; font-size:0.85rem; }
+.workout-item:hover .workout-del { opacity:0.6; }
+
+/* ─── NOTES ─── */
+.note-card {
+  background:var(--bg4);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1rem;
+  margin-bottom:0.7rem;
+  cursor:pointer;
+  transition:all 0.2s;
+  animation:fadeUp 0.3s ease;
+}
+
+.note-card:hover { border-color:var(--border2); }
+
+.note-title { font-family:'Outfit', sans-serif; font-size:0.9rem; font-weight:700; margin-bottom:0.4rem; }
+.note-preview { font-size:0.8rem; color:var(--text3); line-height:1.5; }
+.note-date { font-size:0.6rem; color:var(--text3); margin-top:0.6rem; letter-spacing:0.05em; }
+
+.note-color-bar {
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+  border-radius:14px 0 0 14px;
+}
+
+.note-card { position:relative; padding-left:1.2rem; overflow:hidden; }
+
+/* ─── INPUTS / BUTTONS ─── */
+.inp {
+  background:var(--bg4);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:0.65rem 0.9rem;
+  color:var(--text);
+  font-family:'DM Sans', sans-serif;
+  font-size:0.85rem;
+  outline:none;
+  transition:border-color 0.2s;
+  width:100%;
+}
+
+.inp::placeholder { color:var(--text3); }
+.inp:focus { border-color:var(--border2); }
+
+select.inp { cursor:pointer; }
+
+.btn {
+  padding:0.65rem 1.1rem;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:0.85rem;
+  font-weight:500;
+  transition:all 0.2s;
+  display:flex; align-items:center; gap:0.4rem;
+  white-space:nowrap;
+}
+
+.btn-primary {
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  color:white;
+  box-shadow:0 4px 15px rgba(79,142,247,0.2);
+}
+
+.btn-primary:hover { opacity:0.9; transform:translateY(-1px); }
+
+.btn-ghost {
+  background:var(--surface);
+  color:var(--text2);
+  border:1px solid var(--border);
+}
+
+.btn-ghost:hover { background:var(--bg4); color:var(--text); }
+
+.input-row { display:flex; gap:0.5rem; margin-bottom:0.8rem; }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(6px);
+  z-index:500;
+  display:none; align-items:flex-end;
+}
+
+.modal-overlay.open { display:flex; }
+
+.modal {
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:20px 20px 0 0;
+  padding:1.5rem;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  animation:slideUp 0.3s ease;
+}
+
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+
+.modal-title { font-family:'Outfit', sans-serif; font-size:1rem; font-weight:700; margin-bottom:1.2rem; }
+.modal-fields { display:flex; flex-direction:column; gap:0.7rem; margin-bottom:1rem; }
+.modal-actions { display:flex; gap:0.7rem; }
+
+/* ─── TOAST ─── */
+.toast {
+  position:fixed; bottom:1.5rem; left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--surface);
+  border:1px solid var(--border2);
+  color:var(--text);
+  padding:0.6rem 1.2rem;
+  border-radius:20px;
+  font-size:0.78rem;
+  opacity:0;
+  transition:all 0.3s;
+  z-index:1000;
+  white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+}
+
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ─── SWIPEABLE BANNER ─── */
+.banner-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  aspect-ratio: 16/9;
+  margin-bottom: 1rem;
+  touch-action: pan-y;
+}
+
+.banner-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+
+.banner-slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.banner-slide img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.banner-slide-placeholder {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.6rem;
+  color: var(--text3);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  width: 100%; height: 100%;
+}
+
+.banner-slide-placeholder span { font-size: 2.5rem; opacity: 0.4; }
+
+.banner-slide-del {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 26px; height: 26px;
+  background: rgba(0,0,0,0.6);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.banner-wrap:hover .banner-slide-del,
+.banner-wrap:active .banner-slide-del { opacity: 1; }
+
+.banner-dots {
+  position: absolute;
+  bottom: 10px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 5px;
+  z-index: 10;
+}
+
+.banner-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.banner-dot.active {
+  background: white;
+  width: 18px;
+  border-radius: 3px;
+}
+
+.banner-upload-btn {
+  position: absolute;
+  bottom: 10px; right: 10px;
+  width: 32px; height: 32px;
+  background: rgba(79,142,247,0.85);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  color: white;
+  cursor: pointer;
+  z-index: 10;
+  transition: opacity 0.2s;
+  line-height: 1;
+}
+
+.banner-upload-btn:hover { opacity: 0.85; }
+
+/* ─── ANIME LIST ─── */
+.anime-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.anime-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  animation: fadeUp 0.3s ease both;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.anime-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+.anime-cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--bg4);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.anime-cover img { width:100%; height:100%; object-fit:cover; }
+
+.anime-cover-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  color: var(--text3); font-size: 0.7rem; letter-spacing: 0.1em;
+}
+
+.anime-cover-placeholder span { font-size: 2rem; }
+
+.anime-cover-upload {
+  position: absolute; inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.anime-info { padding: 0.7rem; }
+
+.anime-title-inp {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  outline: none;
+  padding: 0.2rem 0;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.anime-title-inp:focus { border-color: var(--accent); }
+.anime-title-inp::placeholder { color: var(--text3); font-weight: 400; }
+
+.anime-stars {
+  display: flex; gap: 2px; align-items: center;
+  flex-wrap: wrap;
+}
+
+.star-btn {
+  font-size: 1rem;
+  background: none; border: none;
+  cursor: pointer;
+  padding: 1px;
+  transition: transform 0.15s;
+  line-height: 1;
+}
+
+.star-btn:hover { transform: scale(1.2); }
+
+.anime-score {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-left: 3px;
+}
+
+.anime-del {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 22px; height: 22px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem;
+  color: white;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border: none;
+}
+
+.anime-card:hover .anime-del { opacity: 1; }
+
+.anime-status-badge {
+  position: absolute;
+  top: 6px; left: 6px;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+}
+
+.status-watching  { background: rgba(79,142,247,0.85); color: white; }
+.status-completed { background: rgba(62,207,142,0.85); color: white; }
+.status-planned   { background: rgba(240,180,41,0.85); color: black; }
+.status-dropped   { background: rgba(247,96,79,0.85);  color: white; }
+
+.anime-filter-row {
+  display: flex; gap: 0.4rem;
+  overflow-x: auto; padding-bottom: 0.3rem;
+  margin-bottom: 0.8rem;
+  scrollbar-width: none;
+}
+
+.anime-filter-row::-webkit-scrollbar { display: none; }
+
+.af-btn {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: none;
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.af-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.anime-stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem; margin-bottom: 1rem;
+}
+
+.anime-stat {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.4rem;
+  text-align: center;
+}
+
+.anime-stat-val { font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:800; color:var(--text); }
+.anime-stat-lbl { font-size:0.52rem; color:var(--text3); margin-top:1px; letter-spacing:0.08em; text-transform:uppercase; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width:0px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border2); border-radius:2px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+.empty-state {
+  text-align:center; padding:2rem 1rem;
+  color:var(--text3); font-size:0.82rem; letter-spacing:0.05em; line-height:1.8;
+}
+</style>
+</head>
+<body>
+
+<div class="shell" id="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:0.6rem">
+      <button class="menu-btn" onclick="toggleDrawer()" id="menu-btn">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="profile-avatar-btn" onclick="navTo('profile', document.querySelector('[data-page=profile]'), 'プロフィール · Profile')" id="topbar-avatar">?</div>
+    </div>
+    <div class="topbar-center">
+      <div class="app-title">IZUYU HONE</div>
+      <div class="page-subtitle" id="page-subtitle">生活 · Life</div>
+    </div>
+    <div id="mini-clock">00:00</div>
+  </div>
+
+  <!-- DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+
+  <!-- DRAWER -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="drawer-app-name">Izuyu Hone</div>
+      <div class="drawer-tagline">生活管理 · Life Management</div>
+      <div class="drawer-date" id="drawer-date"></div>
+    </div>
+
+    <nav class="drawer-nav">
+      <div class="nav-section-label">Main</div>
+
+      <div class="nav-item" onclick="navTo('profile',this,'プロフィール · Profile')" data-page="profile">
+        <div class="nav-icon">👤</div>
+        <div class="nav-text">
+          <div class="nav-label">Profile</div>
+          <div class="nav-jp">プロフィール · My Info</div>
+        </div>
+      </div>
+
+      <div class="nav-item active" onclick="navTo('home',this,'生活 · Life')" data-page="home">
+        <div class="nav-icon">🏠</div>
+        <div class="nav-text">
+          <div class="nav-label">Home</div>
+          <div class="nav-jp">ホーム · Overview</div>
+        </div>
+      </div>
+
+      <div class="nav-item" onclick="navTo('habits',this,'習慣 · Habits')" data-page="habits">
+        <div class="nav-icon">🌿</div>
+        <div class="nav-text">
+          <div class="nav-label">Habits & Streaks</div>
+          <div class="nav-jp">習慣 · Daily Rituals</div>
+        </div>
+        <span class="nav-badge" id="badge-habits">0</span>
+      </div>
+
+      <div class="nav-item" onclick="navTo('tasks',this,'仕事 · Tasks')" data-page="tasks">
+        <div class="nav-icon">📋</div>
+        <div class="nav-text">
+          <div class="nav-label">Tasks & Goals</div>
+          <div class="nav-jp">仕事 · Work</div>
+        </div>
+        <span class="nav-badge" id="badge-tasks">0</span>
+      </div>
+
+      <div class="nav-item" onclick="navTo('journal',this,'日記 · Journal')" data-page="journal">
+        <div class="nav-icon">📓</div>
+        <div class="nav-text">
+          <div class="nav-label">Journal & Mood</div>
+          <div class="nav-jp">日記 · Daily Reflection</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Tracking</div>
+
+      <div class="nav-item" onclick="navTo('finance',this,'財務 · Finance')" data-page="finance">
+        <div class="nav-icon">💰</div>
+        <div class="nav-text">
+          <div class="nav-label">Finance</div>
+          <div class="nav-jp">財務 · Budget & Savings</div>
+        </div>
+      </div>
+
+      <div class="nav-item" onclick="navTo('health',this,'健康 · Health')" data-page="health">
+        <div class="nav-icon">💪</div>
+        <div class="nav-text">
+          <div class="nav-label">Health & Fitness</div>
+          <div class="nav-jp">健康 · Body & Mind</div>
+        </div>
+      </div>
+
+      <div class="nav-item" onclick="navTo('notes',this,'メモ · Notes')" data-page="notes">
+        <div class="nav-icon">📝</div>
+        <div class="nav-text">
+          <div class="nav-label">Notes</div>
+          <div class="nav-jp">メモ · Quick Capture</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Entertainment</div>
+
+      <div class="nav-item" onclick="navTo('animelist',this,'アニメ · Anime List')" data-page="animelist">
+        <div class="nav-icon">🎌</div>
+        <div class="nav-text">
+          <div class="nav-label">Anime List</div>
+          <div class="nav-jp">アニメリスト · My Watchlist</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">System</div>
+
+      <div class="nav-item" onclick="navTo('updater',this,'アップデート · Update')" data-page="updater">
+        <div class="nav-icon">⬆️</div>
+        <div class="nav-text">
+          <div class="nav-label">App Updater</div>
+          <div class="nav-jp">アップデート · New Version</div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="drawer-footer">
+      <button class="export-btn" onclick="exportData()">📦 &nbsp; Export My Data</button>
+      <button class="export-btn" style="margin-top:0.5rem;color:var(--accent);border-color:rgba(79,142,247,0.3)" onclick="navTo('updater',document.querySelector('[data-page=updater]'),'アップデート · Update'); closeDrawer()">⬆️ &nbsp; App Updater</button>
+    </div>
+  </div>
+
+  <!-- PAGES -->
+  <div class="pages">
+
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+
+      <!-- Greeting -->
+      <div class="home-hero">
+        <div class="hero-greeting" id="hero-greeting">Good morning</div>
+        <div class="hero-date" id="hero-date"></div>
+      </div>
+
+      <!-- Swipeable Banner -->
+      <div class="banner-wrap">
+        <div class="banner-track" id="banner-track"></div>
+        <div class="banner-dots" id="banner-dots"></div>
+        <label class="banner-upload-btn" for="banner-upload-input" title="Upload photo">＋</label>
+        <input type="file" id="banner-upload-input" accept="image/*" style="display:none" onchange="uploadBannerImage(this)">
+      </div>
+
+      <!-- Quick To Do Board -->
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-header">
+          <div>
+            <div class="card-title">To Do</div>
+            <div class="card-jp">やること · Quick List</div>
+          </div>
+          <button class="card-action" onclick="clearDoneTodos()">Clear done</button>
+        </div>
+
+        <!-- Input row -->
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.8rem">
+          <input class="inp" id="todo-inp" placeholder="Add a quick task..." style="flex:1"
+            onkeydown="if(event.key==='Enter') addTodo()">
+          <button class="btn btn-primary" style="padding:0.65rem 0.9rem;flex-shrink:0" onclick="addTodo()">＋</button>
+        </div>
+
+        <!-- Todo list -->
+        <div id="todo-list"></div>
+        <div class="empty-state" id="todo-empty" style="display:none">Nothing here yet.<br>Add something to do! ✅</div>
+      </div>
+
+      <!-- Water Intake -->
+      <div class="card" style="animation-delay:0.2s">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Water Intake</div>
+            <div class="card-jp">水分補給 · Hydration</div>
+          </div>
+          <button class="card-action" onclick="resetHomeWater()">Reset</button>
+        </div>
+
+        <!-- Big display -->
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+          <div style="font-size:3rem">💧</div>
+          <div>
+            <div style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:800;line-height:1">
+              <span id="home-water-liters">0.0</span>
+              <span style="font-size:1rem;color:var(--text3);font-weight:400">L</span>
+            </div>
+            <div style="font-size:0.7rem;color:var(--text3);margin-top:2px">of 2.0L daily goal</div>
+          </div>
+          <div style="margin-left:auto;text-align:right">
+            <div style="font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;color:var(--accent)" id="home-water-glasses">0</div>
+            <div style="font-size:0.65rem;color:var(--text3)">glasses</div>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div style="height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-bottom:1rem">
+          <div id="home-water-bar" style="height:100%;border-radius:3px;background:linear-gradient(90deg,#3498db,#2ecc71);transition:width 0.5s ease;width:0%"></div>
+        </div>
+
+        <!-- Glass buttons -->
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <button class="btn btn-primary" style="flex:1;font-size:0.8rem" onclick="addHomeWater(0.25)">＋ 250ml</button>
+          <button class="btn btn-primary" style="flex:1;font-size:0.8rem" onclick="addHomeWater(0.5)">＋ 500ml</button>
+          <button class="btn btn-ghost" style="flex:1;font-size:0.8rem" onclick="addHomeWater(-0.25)">－ 250ml</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- HABITS -->
+    <div class="page" id="page-habits">
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Daily Habits</div><div class="card-jp">習慣 · Streaks</div></div>
+          <button class="card-action" onclick="openModal('habit-modal')">+ Add</button>
+        </div>
+        <div id="habits-list"></div>
+        <div class="empty-state" id="habits-empty" style="display:none">No habits yet.<br>Add one to get started 🌿</div>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="page" id="page-tasks">
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Tasks</div><div class="card-jp">タスク</div></div>
+          <button class="card-action" onclick="openModal('task-modal')">+ Add</button>
+        </div>
+        <div class="input-row">
+          <button class="btn btn-ghost" style="font-size:0.72rem;padding:0.4rem 0.8rem" onclick="filterTasks('all',this)">All</button>
+          <button class="btn btn-ghost" style="font-size:0.72rem;padding:0.4rem 0.8rem" onclick="filterTasks('active',this)">Active</button>
+          <button class="btn btn-ghost" style="font-size:0.72rem;padding:0.4rem 0.8rem" onclick="filterTasks('done',this)">Done</button>
+        </div>
+        <div id="tasks-list"></div>
+        <div class="empty-state" id="tasks-empty" style="display:none">No tasks yet.<br>Add one to stay on track 📋</div>
+      </div>
+
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-header">
+          <div><div class="card-title">Weekly Goals</div><div class="card-jp">目標</div></div>
+          <button class="card-action" onclick="openModal('goal-modal')">+ Add</button>
+        </div>
+        <div id="goals-list"></div>
+        <div class="empty-state" id="goals-empty" style="display:none">No goals yet.<br>Set a goal to aim higher 🎯</div>
+      </div>
+    </div>
+
+    <!-- JOURNAL -->
+    <div class="page" id="page-journal">
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">How are you feeling?</div><div class="card-jp">気分 · Mood</div></div>
+        </div>
+        <div class="mood-grid">
+          <button class="mood-opt" data-mood="great" onclick="setMood(this)"><span class="mood-em">🌟</span><span class="mood-lbl">Great</span></button>
+          <button class="mood-opt" data-mood="good"  onclick="setMood(this)"><span class="mood-em">😊</span><span class="mood-lbl">Good</span></button>
+          <button class="mood-opt" data-mood="okay"  onclick="setMood(this)"><span class="mood-em">😐</span><span class="mood-lbl">Okay</span></button>
+          <button class="mood-opt" data-mood="low"   onclick="setMood(this)"><span class="mood-em">😔</span><span class="mood-lbl">Low</span></button>
+          <button class="mood-opt" data-mood="hard"  onclick="setMood(this)"><span class="mood-em">😢</span><span class="mood-lbl">Hard</span></button>
+        </div>
+      </div>
+
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-header">
+          <div><div class="card-title">Today's Entry</div><div class="card-jp">日記 · Journal</div></div>
+          <span style="font-size:0.65rem;color:var(--text3)" id="journal-date"></span>
+        </div>
+        <textarea class="journal-input" id="journal-input" placeholder="Write anything... 何でも書いてください" oninput="saveJournal()"></textarea>
+        <button class="ai-reflect-btn" id="ai-btn" onclick="getAIReflection()">✦ &nbsp; AI Reflection &nbsp;·&nbsp; 振り返り</button>
+        <div class="ai-box" id="ai-box"></div>
+      </div>
+
+      <div class="card" style="animation-delay:0.2s">
+        <div class="card-header">
+          <div><div class="card-title">Past Entries</div><div class="card-jp">過去の日記</div></div>
+        </div>
+        <div id="past-entries"></div>
+        <div class="empty-state" id="entries-empty" style="display:none">No past entries yet.<br>Start journaling today 📓</div>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="page" id="page-finance">
+      <div class="card">
+        <div class="balance-hero">
+          <div class="balance-label">Monthly Budget Remaining</div>
+          <div class="balance-amount" id="budget-remaining">¥0</div>
+          <div class="balance-sub" id="budget-sub">Set your budget to get started</div>
+        </div>
+        <div class="fin-grid">
+          <div class="fin-stat">
+            <div class="fin-stat-val income" id="fin-income">¥0</div>
+            <div class="fin-stat-lbl">↑ Income / Budget</div>
+          </div>
+          <div class="fin-stat">
+            <div class="fin-stat-val expense" id="fin-spent">¥0</div>
+            <div class="fin-stat-lbl">↓ Spent this month</div>
+          </div>
+        </div>
+        <div style="height:5px;background:var(--surface);border-radius:3px;overflow:hidden;margin-bottom:0.5rem">
+          <div id="budget-bar" style="height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width 0.8s;width:0%"></div>
+        </div>
+        <div style="font-size:0.65rem;color:var(--text3);text-align:right" id="budget-bar-lbl">0% used</div>
+      </div>
+
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-header">
+          <div><div class="card-title">Expenses</div><div class="card-jp">支出 · Spending</div></div>
+          <button class="card-action" onclick="openModal('expense-modal')">+ Add</button>
+        </div>
+        <div id="expense-list"></div>
+        <div class="empty-state" id="expense-empty" style="display:none">No expenses logged yet 💰</div>
+      </div>
+
+      <div class="card" style="animation-delay:0.2s">
+        <div class="card-header">
+          <div><div class="card-title">Savings Goals</div><div class="card-jp">貯蓄 · Goals</div></div>
+          <button class="card-action" onclick="openModal('savings-modal')">+ Add</button>
+        </div>
+        <div id="savings-list"></div>
+        <div class="empty-state" id="savings-empty" style="display:none">No savings goals yet 🏦</div>
+      </div>
+    </div>
+
+    <!-- HEALTH -->
+    <div class="page" id="page-health">
+      <div class="health-grid">
+        <div class="health-card water">
+          <div class="hcard-icon">💧</div>
+          <div class="hcard-val" id="h-water">0</div>
+          <div class="hcard-unit">of 8 glasses</div>
+          <div class="hcard-lbl">Water Intake</div>
+        </div>
+        <div class="health-card sleep">
+          <div class="hcard-icon">😴</div>
+          <div class="hcard-val" id="h-sleep">--</div>
+          <div class="hcard-unit">hours</div>
+          <div class="hcard-lbl">Last Night</div>
+        </div>
+        <div class="health-card weight">
+          <div class="hcard-icon">⚖️</div>
+          <div class="hcard-val" id="h-weight">--</div>
+          <div class="hcard-unit">kg</div>
+          <div class="hcard-lbl">Body Weight</div>
+        </div>
+        <div class="health-card cal">
+          <div class="hcard-icon">🔥</div>
+          <div class="hcard-val" id="h-cal">0</div>
+          <div class="hcard-unit">kcal</div>
+          <div class="hcard-lbl">Calories</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Water Tracker</div><div class="card-jp">水分補給</div></div>
+          <button class="card-action" onclick="resetWater()">Reset</button>
+        </div>
+        <div class="water-bubbles" id="water-bubbles"></div>
+      </div>
+
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-header">
+          <div><div class="card-title">Log Health</div><div class="card-jp">健康記録</div></div>
+        </div>
+        <div class="modal-fields">
+          <input class="inp" type="number" id="inp-sleep" placeholder="Sleep hours (e.g. 7.5)" step="0.5">
+          <input class="inp" type="number" id="inp-weight" placeholder="Weight in kg (e.g. 65)">
+          <input class="inp" type="number" id="inp-cal" placeholder="Calories today (e.g. 1800)">
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="logHealth()">Save Health Data</button>
+      </div>
+
+      <div class="card" style="animation-delay:0.2s">
+        <div class="card-header">
+          <div><div class="card-title">Workout Log</div><div class="card-jp">トレーニング</div></div>
+          <button class="card-action" onclick="openModal('workout-modal')">+ Add</button>
+        </div>
+        <div id="workout-list"></div>
+        <div class="empty-state" id="workout-empty" style="display:none">No workouts logged yet 💪</div>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="page" id="page-notes">
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Notes</div><div class="card-jp">メモ · Quick Capture</div></div>
+          <button class="card-action" onclick="openModal('note-modal')">+ New</button>
+        </div>
+        <div id="notes-list"></div>
+        <div class="empty-state" id="notes-empty" style="display:none">No notes yet.<br>Capture your thoughts 📝</div>
+      </div>
+    </div>
+
+    <!-- ANIME LIST -->
+    <div class="page" id="page-animelist">
+
+      <!-- Stats bar -->
+      <div class="anime-stats-row">
+        <div class="anime-stat"><div class="anime-stat-val" id="an-total">0</div><div class="anime-stat-lbl">Total</div></div>
+        <div class="anime-stat"><div class="anime-stat-val" id="an-watching">0</div><div class="anime-stat-lbl">Watching</div></div>
+        <div class="anime-stat"><div class="anime-stat-val" id="an-done">0</div><div class="anime-stat-lbl">Done</div></div>
+        <div class="anime-stat"><div class="anime-stat-val" id="an-avg">--</div><div class="anime-stat-lbl">Avg ★</div></div>
+      </div>
+
+      <!-- Filter row -->
+      <div class="anime-filter-row">
+        <button class="af-btn active" onclick="filterAnime('all',this)">All</button>
+        <button class="af-btn" onclick="filterAnime('watching',this)">Watching</button>
+        <button class="af-btn" onclick="filterAnime('completed',this)">Completed</button>
+        <button class="af-btn" onclick="filterAnime('planned',this)">Planned</button>
+        <button class="af-btn" onclick="filterAnime('dropped',this)">Dropped</button>
+      </div>
+
+      <!-- Add button -->
+      <button class="btn btn-primary" style="width:100%;margin-bottom:1rem" onclick="addAnimeEntry()">
+        🎌 &nbsp; Add Anime
+      </button>
+
+      <!-- Grid -->
+      <div class="anime-grid" id="anime-grid"></div>
+      <div class="empty-state" id="anime-empty" style="display:none">
+        No anime added yet.<br>Start building your list! 🎌
+      </div>
+
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="profile-hero">
+        <div class="profile-pic-wrap">
+          <div class="profile-pic" id="profile-pic-display">?</div>
+          <label class="profile-pic-edit" for="profile-pic-input">✎</label>
+          <input type="file" id="profile-pic-input" accept="image/*" style="display:none" onchange="uploadProfilePic(this)">
+        </div>
+        <div class="profile-name-display" id="profile-name-display">Your Name</div>
+        <div class="profile-bio-display" id="profile-bio-display">Tap edit to add your bio...</div>
+        <div class="profile-joined" id="profile-joined"></div>
+      </div>
+
+      <!-- Stats summary -->
+      <div class="profile-stats-row">
+        <div class="pstat">
+          <div class="pstat-val" id="ps-habits">0</div>
+          <div class="pstat-lbl">Habits</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val" id="ps-tasks">0</div>
+          <div class="pstat-lbl">Tasks</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val" id="ps-streak">0</div>
+          <div class="pstat-lbl">Streak</div>
+        </div>
+      </div>
+
+      <!-- Edit profile -->
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Edit Profile</div><div class="card-jp">プロフィール編集</div></div>
+        </div>
+        <div class="modal-fields">
+          <input class="inp" id="edit-name" placeholder="Your display name">
+          <textarea class="inp" id="edit-bio" placeholder="Short bio — who are you? 自己紹介..." style="height:80px;resize:none;line-height:1.6"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:0.3rem" onclick="saveProfile()">Save Profile</button>
+      </div>
+    </div>
+
+    <!-- UPDATER -->
+    <div class="page" id="page-updater">
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">App Updater</div><div class="card-jp">アップデート · New Version</div></div>
+        </div>
+
+        <!-- Current version -->
+        <div style="display:flex;align-items:center;gap:0.8rem;padding:0.8rem;background:var(--bg4);border-radius:12px;margin-bottom:1rem;border:1px solid var(--border)">
+          <div style="width:40px;height:40px;border-radius:12px;background:rgba(79,142,247,0.12);display:flex;align-items:center;justify-content:center;font-size:1.2rem">📱</div>
+          <div>
+            <div style="font-size:0.85rem;font-weight:600">Current Version</div>
+            <div style="font-size:0.72rem;color:var(--text3);margin-top:2px" id="current-version">v1.3</div>
+          </div>
+          <div style="margin-left:auto">
+            <div style="font-size:0.65rem;background:rgba(62,207,142,0.15);color:var(--green);padding:3px 10px;border-radius:20px;border:1px solid rgba(62,207,142,0.3)">Up to date</div>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <div style="padding:0.9rem;background:rgba(79,142,247,0.06);border:1px solid rgba(79,142,247,0.15);border-radius:12px;margin-bottom:1rem">
+          <div style="font-size:0.72rem;font-weight:600;color:var(--accent);margin-bottom:0.5rem;letter-spacing:0.05em">HOW TO UPDATE</div>
+          <div style="font-size:0.78rem;color:var(--text2);line-height:1.8">
+            1. Ask inuya for a new version<br>
+            2. inuya gives you an update link<br>
+            3. Paste the link below<br>
+            4. Tap <strong>Download & Apply</strong> ✅
+          </div>
+        </div>
+
+        <!-- URL input area -->
+        <div style="margin-bottom:1rem">
+          <div style="font-size:0.75rem;color:var(--text3);margin-bottom:0.5rem">Paste update link from inuya:</div>
+          <input class="inp" id="update-url-input" placeholder="https://..." style="width:100%;margin-bottom:0.7rem">
+          <button class="btn btn-primary" style="width:100%" onclick="downloadUpdate()">⬇️ &nbsp; Download & Apply Update</button>
+        </div>
+
+        <!-- Progress state -->
+        <div id="update-progress-box" style="display:none;padding:1rem;background:rgba(79,142,247,0.08);border:1px solid rgba(79,142,247,0.2);border-radius:12px;margin-bottom:1rem;text-align:center">
+          <div style="font-size:1.3rem;margin-bottom:0.5rem">⏳</div>
+          <div style="font-size:0.85rem;font-weight:600;color:var(--accent)" id="update-progress-text">Downloading update...</div>
+        </div>
+
+        <!-- Ready state -->
+        <div id="update-ready-box" style="display:none;padding:1rem;background:rgba(62,207,142,0.08);border:1px solid rgba(62,207,142,0.25);border-radius:12px;margin-bottom:1rem">
+          <div style="display:flex;align-items:center;gap:0.7rem;margin-bottom:0.7rem">
+            <span style="font-size:1.3rem">✅</span>
+            <div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--green)">Update ready!</div>
+              <div style="font-size:0.7rem;color:var(--text3);margin-top:1px">Your data is safe — only the app updates</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="applyUpdate()">🚀 &nbsp; Apply Update & Restart</button>
+        </div>
+
+        <!-- Error state -->
+        <div id="update-error-box" style="display:none;padding:1rem;background:rgba(255,100,100,0.08);border:1px solid rgba(255,100,100,0.25);border-radius:12px;margin-bottom:1rem">
+          <div style="font-size:0.85rem;color:#ff6464" id="update-error-text">Failed to download update.</div>
+        </div>
+
+        <!-- Cancel -->
+        <button class="btn btn-ghost" style="width:100%;display:none" id="update-cancel-btn" onclick="cancelUpdate()">Cancel</button>
+      </div>
+
+      <!-- Warning card -->
+      <div class="card" style="animation-delay:0.1s">
+        <div class="card-header">
+          <div><div class="card-title">Before Updating</div><div class="card-jp">更新前に</div></div>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text2);line-height:1.8">
+          Always export your data before a major update just to be safe.<br><br>
+          <button class="btn btn-ghost" style="width:100%" onclick="exportData()">📦 &nbsp; Export My Data First</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pages -->
+</div><!-- /shell -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- HABIT MODAL -->
+<div class="modal-overlay" id="habit-modal">
+  <div class="modal">
+    <div class="modal-title">New Habit · 新しい習慣</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-habit-name" placeholder="Habit name (e.g. Morning run)">
+      <input class="inp" id="m-habit-icon" placeholder="Emoji icon (e.g. 🏃)">
+      <select class="inp" id="m-habit-freq">
+        <option value="daily">Daily</option>
+        <option value="weekdays">Weekdays only</option>
+        <option value="weekends">Weekends only</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="addHabit()">Add Habit</button>
+      <button class="btn btn-ghost" onclick="closeModal('habit-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal-overlay" id="task-modal">
+  <div class="modal">
+    <div class="modal-title">New Task · 新しいタスク</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-task-text" placeholder="What needs to be done?">
+      <select class="inp" id="m-task-priority">
+        <option value="high">🔴 High Priority</option>
+        <option value="med" selected>🟡 Medium Priority</option>
+        <option value="low">🟢 Low Priority</option>
+      </select>
+      <input class="inp" type="date" id="m-task-due">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="addTask()">Add Task</button>
+      <button class="btn btn-ghost" onclick="closeModal('task-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- GOAL MODAL -->
+<div class="modal-overlay" id="goal-modal">
+  <div class="modal">
+    <div class="modal-title">New Goal · 目標</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-goal-name" placeholder="Goal name (e.g. Read 10 books)">
+      <input class="inp" type="number" id="m-goal-target" placeholder="Target (e.g. 10)">
+      <input class="inp" type="number" id="m-goal-current" placeholder="Current progress (e.g. 3)">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="addGoal()">Add Goal</button>
+      <button class="btn btn-ghost" onclick="closeModal('goal-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPENSE MODAL -->
+<div class="modal-overlay" id="expense-modal">
+  <div class="modal">
+    <div class="modal-title">Log Expense · 支出</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-exp-name" placeholder="Description (e.g. Lunch)">
+      <input class="inp" type="number" id="m-exp-amount" placeholder="Amount">
+      <select class="inp" id="m-exp-cat">
+        <option>🍱 Food & Drinks</option>
+        <option>🚗 Transport</option>
+        <option>🛍️ Shopping</option>
+        <option>🏥 Health</option>
+        <option>🎮 Entertainment</option>
+        <option>📱 Subscriptions</option>
+        <option>🏠 Housing</option>
+        <option>📦 Other</option>
+      </select>
+      <select class="inp" id="m-exp-type">
+        <option value="out">Expense (money out)</option>
+        <option value="in">Income (money in)</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="addExpense()">Log It</button>
+      <button class="btn btn-ghost" onclick="closeModal('expense-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SAVINGS MODAL -->
+<div class="modal-overlay" id="savings-modal">
+  <div class="modal">
+    <div class="modal-title">Savings Goal · 貯蓄目標</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-sav-name" placeholder="Goal name (e.g. New laptop)">
+      <input class="inp" type="number" id="m-sav-target" placeholder="Target amount">
+      <input class="inp" type="number" id="m-sav-current" placeholder="Saved so far">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="addSavings()">Add Goal</button>
+      <button class="btn btn-ghost" onclick="closeModal('savings-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- WORKOUT MODAL -->
+<div class="modal-overlay" id="workout-modal">
+  <div class="modal">
+    <div class="modal-title">Log Workout · トレーニング</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-workout-name" placeholder="Exercise (e.g. Morning run)">
+      <input class="inp" id="m-workout-duration" placeholder="Duration (e.g. 30 min)">
+      <select class="inp" id="m-workout-type">
+        <option>🏃 Cardio</option>
+        <option>💪 Strength</option>
+        <option>🧘 Flexibility</option>
+        <option>🚴 Cycling</option>
+        <option>🏊 Swimming</option>
+        <option>⚽ Sports</option>
+        <option>🥊 Martial Arts</option>
+        <option>🚶 Walking</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="addWorkout()">Log Workout</button>
+      <button class="btn btn-ghost" onclick="closeModal('workout-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTE MODAL -->
+<div class="modal-overlay" id="note-modal">
+  <div class="modal">
+    <div class="modal-title">New Note · メモ</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-note-title" placeholder="Title">
+      <textarea class="inp" id="m-note-body" placeholder="Write your note..." style="height:100px;resize:none;line-height:1.6"></textarea>
+      <select class="inp" id="m-note-color">
+        <option value="#4f8ef7">🔵 Blue</option>
+        <option value="#3ecf8e">🟢 Green</option>
+        <option value="#f0b429">🟡 Yellow</option>
+        <option value="#f76da8">🩷 Pink</option>
+        <option value="#7c6af7">🟣 Purple</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="addNote()">Save Note</button>
+      <button class="btn btn-ghost" onclick="closeModal('note-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANIME ADD MODAL -->
+<div class="modal-overlay" id="anime-modal">
+  <div class="modal">
+    <div class="modal-title">Add Anime · アニメ追加</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-anime-title" placeholder="Anime title (e.g. Demon Slayer)">
+      <select class="inp" id="m-anime-status">
+        <option value="watching">👁️ Watching</option>
+        <option value="completed">✅ Completed</option>
+        <option value="planned">📌 Planned</option>
+        <option value="dropped">❌ Dropped</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="confirmAddAnime()">Add</button>
+      <button class="btn btn-ghost" onclick="closeModal('anime-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- BUDGET SETUP (first run) -->
+<div class="modal-overlay" id="budget-modal">
+  <div class="modal">
+    <div class="modal-title">Set Monthly Budget · 予算</div>
+    <div class="modal-fields">
+      <input class="inp" id="m-budget" placeholder="Monthly budget amount (e.g. 5000)">
+      <select class="inp" id="m-currency">
+        <option value="¥">¥ Japanese Yen</option>
+        <option value="$">$ US Dollar</option>
+        <option value="RM">RM Malaysian Ringgit</option>
+        <option value="€">€ Euro</option>
+        <option value="£">£ British Pound</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="setBudget()">Set Budget</button>
+      <button class="btn btn-ghost" onclick="closeModal('budget-modal')">Skip</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// SAFE DOM HELPERS — never crash if element missing
+// ═══════════════════════════════════════════════
+const $        = id => document.getElementById(id);
+const setText  = (id, val) => { const e=$(id); if(e) e.textContent = val; };
+const setVal   = (id, val) => { const e=$(id); if(e) e.value = val; };
+const setStyle = (id, prop, val) => { const e=$(id); if(e) e.style[prop] = val; };
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+const KEY = 'izuyu_hone_v1';
+let S = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+  habits:   [],
+  tasks:    [],
+  goals:    [],
+  expenses: [],
+  savings:  [],
+  workouts: [],
+  notes:    [],
+  journal:  { text:'', mood:null, date:null, entries:[] },
+  health:   { water:0, sleep:null, weight:null, calories:0 },
+  finance:  { budget:0, currency:'¥' },
+  profile:  { name:'', bio:'', pic:null, joined:null },
+  anime:    [],
+  bannerImages: [],
+  todos:        [],
+  homeWater:    0,
+  lastDate: null,
+  daysActive: 1,
+};
+
+let taskFilter = 'all';
+
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+
+// ═══════════════════════════════════════════════
+// CLOCK + GREETING
+// ═══════════════════════════════════════════════
+function tick() {
+  const now = new Date();
+  setText('mini-clock', now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
+
+  const h = now.getHours();
+  const g = h<5?'Good night · おやすみ': h<12?'Good morning · おはよう': h<17?'Good afternoon · こんにちは':'Good evening · こんばんは';
+  setText('hero-greeting', g);
+
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const ds = `${days[now.getDay()]} · ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+  setText('hero-date', ds);
+  setText('drawer-date', ds);
+  setText('journal-date', ds);
+
+  // Day rollover
+  const dateStr = now.toDateString();
+  if (S.lastDate && S.lastDate !== dateStr) {
+    // Save yesterday's journal
+    if (S.journal.text) {
+      S.journal.entries.unshift({ date: S.lastDate, text: S.journal.text, mood: S.journal.mood });
+      if (S.journal.entries.length > 30) S.journal.entries.pop();
+    }
+    S.journal.text = ''; S.journal.mood = null;
+    S.habits.forEach(h => { if(h.done) h.streak++; else h.streak=0; h.done=false; });
+    S.tasks = S.tasks.filter(t => !t.done);
+    S.health.water = 0; S.health.calories = 0; S.homeWater = 0;
+    S.daysActive = (S.daysActive||1)+1;
+    setVal('journal-input', '');
+    document.querySelectorAll('.mood-opt').forEach(b=>b.classList.remove('active'));
+    document.getElementById('ai-box').classList.remove('show');
+  }
+  S.lastDate = dateStr;
+  save();
+}
+
+setInterval(tick, 1000);
+tick();
+
+// ═══════════════════════════════════════════════
+// DRAWER
+// ═══════════════════════════════════════════════
+function toggleDrawer() {
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('drawer-overlay').classList.toggle('open');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.remove('open');
+}
+
+function navTo(page, el, subtitle) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelector(`[data-page="${page}"]`).classList.add('active');
+  setText('page-subtitle', subtitle);
+  closeDrawer();
+  renderAll();
+}
+
+// ═══════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click', e=>{ if(e.target===o) o.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════════
+// HABITS
+// ═══════════════════════════════════════════════
+function addHabit() {
+  const name = document.getElementById('m-habit-name').value.trim();
+  const icon = document.getElementById('m-habit-icon').value.trim() || '🌿';
+  const freq = document.getElementById('m-habit-freq').value;
+  if (!name) return;
+  S.habits.push({ id:Date.now(), name, icon, freq, done:false, streak:0 });
+  setVal('m-habit-name', '');
+  setVal('m-habit-icon', '');
+  save(); closeModal('habit-modal'); renderAll(); showToast('Habit added ✓');
+}
+
+function toggleHabit(id) {
+  const h = S.habits.find(x=>x.id===id);
+  if (!h) return;
+  h.done = !h.done;
+  save(); renderAll();
+  if (h.done) showToast(h.icon + ' ' + h.name + ' ✓');
+}
+
+function deleteHabit(id) {
+  S.habits = S.habits.filter(x=>x.id!==id);
+  save(); renderAll();
+}
+
+function renderHabits() {
+  const el = document.getElementById('habits-list');
+  const empty = document.getElementById('habits-empty');
+  if (!S.habits.length) { el.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  el.innerHTML = S.habits.map(h=>`
+    <div class="habit-item ${h.done?'done':''}" onclick="toggleHabit(${h.id})">
+      <div class="hcheck">
+        <svg class="hcheck-svg" width="11" height="9" viewBox="0 0 11 9" fill="none">
+          <path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="habit-icon">${h.icon}</span>
+      <div class="habit-body">
+        <div class="habit-name">${h.name}</div>
+        <div class="habit-streak">${h.streak>0?'🔥 '+h.streak+' day streak':h.freq}</div>
+      </div>
+      <span onclick="event.stopPropagation();deleteHabit(${h.id})" style="color:var(--text3);opacity:0.5;cursor:pointer;font-size:0.85rem;padding:4px">✕</span>
+    </div>
+  `).join('');
+
+  // Home habits (first 4)
+  const homeEl = document.getElementById('home-habits-list');
+  if (!homeEl) return;
+  const preview = S.habits.slice(0,4);
+  if (!preview.length) { homeEl.innerHTML=`<div class="empty-state">No habits yet 🌿</div>`; return; }
+  homeEl.innerHTML = preview.map(h=>`
+    <div class="habit-item ${h.done?'done':''}" onclick="toggleHabit(${h.id})">
+      <div class="hcheck">
+        <svg class="hcheck-svg" width="11" height="9" viewBox="0 0 11 9" fill="none">
+          <path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="habit-icon">${h.icon}</span>
+      <div class="habit-body">
+        <div class="habit-name">${h.name}</div>
+        <div class="habit-streak">${h.streak>0?'🔥 '+h.streak+'d streak':''}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Badge
+  const done = S.habits.filter(h=>h.done).length;
+  const badge = document.getElementById('badge-habits');
+  badge.textContent = done+'/'+S.habits.length;
+  badge.style.background = done===S.habits.length&&S.habits.length?'var(--green)':'var(--accent)';
+}
+
+// ═══════════════════════════════════════════════
+// TASKS
+// ═══════════════════════════════════════════════
+function addTask() {
+  const text = document.getElementById('m-task-text').value.trim();
+  const priority = document.getElementById('m-task-priority').value;
+  const due = document.getElementById('m-task-due').value;
+  if (!text) return;
+  S.tasks.unshift({ id:Date.now(), text, priority, due, done:false,
+    date: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}) });
+  setVal('m-task-text', '');
+  setVal('m-task-due', '');
+  save(); closeModal('task-modal'); renderAll(); showToast('Task added ✓');
+}
+
+function toggleTask(id) {
+  const t = S.tasks.find(x=>x.id===id);
+  if (!t) return;
+  t.done = !t.done;
+  save(); renderAll();
+  if (t.done) showToast('Task completed ✓');
+}
+
+function deleteTask(id) {
+  S.tasks = S.tasks.filter(x=>x.id!==id);
+  save(); renderAll();
+}
+
+function filterTasks(f, btn) {
+  taskFilter=f;
+  document.querySelectorAll('#page-tasks .btn-ghost').forEach(b=>b.classList.remove('btn-primary'));
+  btn.classList.add('btn-primary');
+  renderTasks();
+}
+
+function renderTasks() {
+  const el = document.getElementById('tasks-list');
+  const empty = document.getElementById('tasks-empty');
+  const filtered = S.tasks.filter(t=>{
+    if(taskFilter==='active') return !t.done;
+    if(taskFilter==='done') return t.done;
+    return true;
+  });
+  if (!filtered.length) { el.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  el.innerHTML = filtered.map(t=>`
+    <div class="task-item ${t.done?'done':''}" onclick="toggleTask(${t.id})">
+      <div class="tcheck">
+        ${t.done?`<svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:''}
+      </div>
+      <div class="task-body">
+        <div class="task-text">${t.text}</div>
+        <div class="task-meta">
+          <div class="priority-dot p-${t.priority}"></div>
+          ${t.priority} priority${t.due?' · Due: '+t.due:''}
+        </div>
+      </div>
+      <span class="task-del" onclick="event.stopPropagation();deleteTask(${t.id})">✕</span>
+    </div>
+  `).join('');
+
+  // Home tasks preview
+  const homeEl = document.getElementById('home-tasks-list');
+  if (!homeEl) return;
+  const active = S.tasks.filter(t=>!t.done).slice(0,3);
+  if (!active.length) { homeEl.innerHTML=`<div class="empty-state">All tasks done! 🎉</div>`; return; }
+  homeEl.innerHTML = active.map(t=>`
+    <div class="task-item" onclick="toggleTask(${t.id})">
+      <div class="tcheck"></div>
+      <div class="task-body">
+        <div class="task-text">${t.text}</div>
+        <div class="task-meta"><div class="priority-dot p-${t.priority}"></div>${t.priority}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const activeCnt = S.tasks.filter(t=>!t.done).length;
+  setText('badge-tasks', activeCnt);
+}
+
+// ═══════════════════════════════════════════════
+// GOALS
+// ═══════════════════════════════════════════════
+function addGoal() {
+  const name = document.getElementById('m-goal-name').value.trim();
+  const target = parseFloat(document.getElementById('m-goal-target').value)||100;
+  const current = parseFloat(document.getElementById('m-goal-current').value)||0;
+  if (!name) return;
+  S.goals.push({ id:Date.now(), name, target, current });
+  setVal('m-goal-name', '');
+  setVal('m-goal-target', '');
+  setVal('m-goal-current', '');
+  save(); closeModal('goal-modal'); renderGoals(); showToast('Goal added ✓');
+}
+
+function renderGoals() {
+  const el = document.getElementById('goals-list');
+  const empty = document.getElementById('goals-empty');
+  if (!S.goals.length) { el.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  el.innerHTML = S.goals.map(g=>{
+    const pct = Math.min(Math.round(g.current/g.target*100),100);
+    return `<div class="goal-item">
+      <div class="goal-header">
+        <div class="goal-name">${g.name}</div>
+        <div class="goal-pct">${pct}%</div>
+      </div>
+      <div class="goal-bar"><div class="goal-fill" style="width:${pct}%"></div></div>
+      <div class="goal-meta">${g.current} / ${g.target}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// JOURNAL
+// ═══════════════════════════════════════════════
+function setMood(btn) {
+  document.querySelectorAll('.mood-opt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  S.journal.mood = btn.dataset.mood;
+  save(); showToast('Mood saved ✓');
+}
+
+function saveJournal() {
+  const el = $('journal-input');
+  if (el) S.journal.text = el.value;
+  save();
+}
+
+async function getAIReflection() {
+  const text = document.getElementById('journal-input').value.trim();
+  const btn = document.getElementById('ai-btn');
+  const box = document.getElementById('ai-box');
+  if (!text && !S.journal.mood) { showToast('Write something first!'); return; }
+
+  btn.disabled=true;
+  box.classList.add('show');
+  box.innerHTML='<div class="thinking"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+
+  const habitsDone = S.habits.filter(h=>h.done).length;
+  const tasksDone  = S.tasks.filter(t=>t.done).length;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:'You are a warm, insightful personal life coach. Give a thoughtful, personal 3-4 sentence reflection based on the user\'s day. Be genuine and encouraging. Occasionally reference Japanese philosophy (kaizen, ikigai, wabi-sabi) naturally when relevant.',
+        messages:[{role:'user',content:`Mood: ${S.journal.mood||'not set'}\nHabits done: ${habitsDone}/${S.habits.length}\nTasks done: ${tasksDone}/${S.tasks.length}\nJournal: "${text||'(no entry)'}"\n\nGive me a short personal reflection.`}]
+      })
+    });
+    const data = await res.json();
+    box.innerHTML = (data.content?.map(c=>c.text||'').join('')||'No response.').replace(/\n/g,'<br>');
+  } catch(e) { box.innerHTML='Could not connect. Please try again.'; }
+  btn.disabled=false;
+}
+
+function renderJournal() {
+  const pastEl = document.getElementById('past-entries');
+  const empty = document.getElementById('entries-empty');
+  if (!S.journal.entries.length) { pastEl.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  const moodEmoji = {great:'🌟',good:'😊',okay:'😐',low:'😔',hard:'😢'};
+  pastEl.innerHTML = S.journal.entries.slice(0,7).map(e=>`
+    <div style="padding:0.8rem 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
+        <span style="font-size:0.72rem;color:var(--text2);letter-spacing:0.05em">${e.date}</span>
+        <span>${e.mood?moodEmoji[e.mood]:''}</span>
+      </div>
+      <div style="font-size:0.83rem;color:var(--text3);line-height:1.6">${e.text.substring(0,120)}${e.text.length>120?'...':''}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+// FINANCE
+// ═══════════════════════════════════════════════
+function setBudget() {
+  const budget = parseFloat(document.getElementById('m-budget').value)||0;
+  const currency = document.getElementById('m-currency').value;
+  S.finance.budget = budget;
+  S.finance.currency = currency;
+  save(); closeModal('budget-modal'); renderFinance(); showToast('Budget set ✓');
+}
+
+function addExpense() {
+  const name = document.getElementById('m-exp-name').value.trim();
+  const amount = parseFloat(document.getElementById('m-exp-amount').value)||0;
+  const cat = document.getElementById('m-exp-cat').value;
+  const type = document.getElementById('m-exp-type').value;
+  if (!name||!amount) return;
+  S.expenses.unshift({ id:Date.now(), name, amount, cat, type,
+    date: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}) });
+  setVal('m-exp-name', '');
+  setVal('m-exp-amount', '');
+  save(); closeModal('expense-modal'); renderFinance(); showToast('Expense logged ✓');
+}
+
+function addSavings() {
+  const name = document.getElementById('m-sav-name').value.trim();
+  const target = parseFloat(document.getElementById('m-sav-target').value)||0;
+  const current = parseFloat(document.getElementById('m-sav-current').value)||0;
+  if (!name) return;
+  S.savings.push({ id:Date.now(), name, target, current });
+  setVal('m-sav-name', '');
+  setVal('m-sav-target', '');
+  setVal('m-sav-current', '');
+  save(); closeModal('savings-modal'); renderFinance(); showToast('Savings goal added ✓');
+}
+
+function renderFinance() {
+  const cur = S.finance.currency || '¥';
+  const budget = S.finance.budget;
+
+  // This month's expenses
+  const thisMonth = new Date().getMonth();
+  const monthlyExpenses = S.expenses.filter(e => {
+    const d = new Date(e.date+' '+new Date().getFullYear());
+    return true; // show all for now
+  });
+
+  const totalOut = S.expenses.filter(e=>e.type==='out').reduce((a,b)=>a+b.amount,0);
+  const totalIn  = S.expenses.filter(e=>e.type==='in').reduce((a,b)=>a+b.amount,0)+budget;
+  const remaining = totalIn - totalOut;
+
+  setText('budget-remaining', cur + remaining.toLocaleString());
+  setText('fin-income', cur + totalIn.toLocaleString());
+  setText('fin-spent', cur + totalOut.toLocaleString());
+  setText('budget-sub', budget ? `${cur}${totalOut.toLocaleString()} spent of ${cur}${totalIn.toLocaleString()}` : 'Set a monthly budget');
+
+  const pct = totalIn>0 ? Math.min(Math.round(totalOut/totalIn*100),100) : 0;
+  setStyle('budget-bar', 'width', pct+'%');
+  setStyle('budget-bar', 'background', pct>80 ? 'linear-gradient(90deg,var(--red),var(--gold))' : 'linear-gradient(90deg,var(--green),var(--gold))');
+  setText('budget-bar-lbl', pct+'% used');
+
+  const budgetEl = document.getElementById('qs-budget');
+  if (budgetEl) budgetEl.textContent = cur + Math.abs(remaining).toLocaleString();
+
+  // Expense list
+  const expEl = document.getElementById('expense-list');
+  const expEmpty = document.getElementById('expense-empty');
+  if (!S.expenses.length) { expEl.innerHTML=''; expEmpty.style.display='block'; }
+  else {
+    expEmpty.style.display='none';
+    expEl.innerHTML = S.expenses.slice(0,15).map(e=>`
+      <div class="expense-item">
+        <div class="exp-icon">${e.cat.split(' ')[0]}</div>
+        <div class="exp-body">
+          <div class="exp-name">${e.name}</div>
+          <div class="exp-cat">${e.cat} · ${e.date}</div>
+        </div>
+        <div class="exp-amount ${e.type==='out'?'out':'in'}">${e.type==='out'?'-':'+'}${cur}${e.amount.toLocaleString()}</div>
+      </div>
+    `).join('');
+  }
+
+  // Savings
+  const savEl = document.getElementById('savings-list');
+  const savEmpty = document.getElementById('savings-empty');
+  if (!S.savings.length) { savEl.innerHTML=''; savEmpty.style.display='block'; }
+  else {
+    savEmpty.style.display='none';
+    savEl.innerHTML = S.savings.map(s=>{
+      const pct = Math.min(Math.round(s.current/s.target*100),100);
+      return `<div class="savings-item">
+        <div class="sav-header"><div class="sav-name">${s.name}</div><div class="sav-pct">${pct}%</div></div>
+        <div class="sav-bar"><div class="sav-fill" style="width:${pct}%"></div></div>
+        <div class="sav-amounts">${cur}${s.current.toLocaleString()} saved of ${cur}${s.target.toLocaleString()}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Show budget modal if not set
+  if (!budget && !S.expenses.length) setTimeout(()=>openModal('budget-modal'),400);
+}
+
+// ═══════════════════════════════════════════════
+// HEALTH
+// ═══════════════════════════════════════════════
+function renderWaterBubbles() {
+  const el = document.getElementById('water-bubbles');
+  el.innerHTML = '';
+  for (let i=0; i<8; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble' + (i < S.health.water ? ' filled' : '');
+    b.textContent = i < S.health.water ? '💧' : '';
+    b.onclick = () => {
+      S.health.water = i < S.health.water ? i : i+1;
+      save(); renderHealth();
+    };
+    el.appendChild(b);
+  }
+}
+
+function resetWater() {
+  S.health.water = 0; save(); renderHealth(); showToast('Water reset ✓');
+}
+
+function logHealth() {
+  const sleep = parseFloat(document.getElementById('inp-sleep').value);
+  const weight = parseFloat(document.getElementById('inp-weight').value);
+  const cal = parseFloat(document.getElementById('inp-cal').value);
+  if (!isNaN(sleep)) S.health.sleep = sleep;
+  if (!isNaN(weight)) S.health.weight = weight;
+  if (!isNaN(cal)) S.health.calories = cal;
+  setVal('inp-sleep', '');
+  setVal('inp-weight', '');
+  setVal('inp-cal', '');
+  save(); renderHealth(); showToast('Health data saved ✓');
+}
+
+function addWorkout() {
+  const name = document.getElementById('m-workout-name').value.trim();
+  const duration = document.getElementById('m-workout-duration').value.trim();
+  const type = document.getElementById('m-workout-type').value;
+  if (!name) return;
+  S.workouts.unshift({ id:Date.now(), name, duration, type,
+    date: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}) });
+  setVal('m-workout-name', '');
+  setVal('m-workout-duration', '');
+  save(); closeModal('workout-modal'); renderHealth(); showToast('Workout logged ✓');
+}
+
+function renderHealth() {
+  setText('h-water', S.health.water);
+  setText('h-sleep', S.health.sleep ?? '--');
+  setText('h-weight', S.health.weight ?? '--');
+  setText('h-cal', S.health.calories || 0);
+  setText('qs-sleep', S.health.sleep ? S.health.sleep+'h' : '--');
+
+  renderWaterBubbles();
+
+  const wEl = document.getElementById('workout-list');
+  const wEmpty = document.getElementById('workout-empty');
+  if (!S.workouts.length) { wEl.innerHTML=''; wEmpty.style.display='block'; return; }
+  wEmpty.style.display='none';
+  wEl.innerHTML = S.workouts.slice(0,10).map(w=>`
+    <div class="workout-item">
+      <span class="workout-icon">${w.type.split(' ')[0]}</span>
+      <div class="workout-body">
+        <div class="workout-name">${w.name}</div>
+        <div class="workout-meta">${w.duration||''} · ${w.date}</div>
+      </div>
+      <span class="workout-del" onclick="deleteWorkout(${w.id})">✕</span>
+    </div>
+  `).join('');
+}
+
+function deleteWorkout(id) {
+  S.workouts = S.workouts.filter(x=>x.id!==id);
+  save(); renderHealth();
+}
+
+// ═══════════════════════════════════════════════
+// NOTES
+// ═══════════════════════════════════════════════
+function addNote() {
+  const title = document.getElementById('m-note-title').value.trim();
+  const body = document.getElementById('m-note-body').value.trim();
+  const color = document.getElementById('m-note-color').value;
+  if (!title) return;
+  S.notes.unshift({ id:Date.now(), title, body, color,
+    date: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) });
+  setVal('m-note-title', '');
+  setVal('m-note-body', '');
+  save(); closeModal('note-modal'); renderNotes(); showToast('Note saved ✓');
+}
+
+function renderNotes() {
+  const el = document.getElementById('notes-list');
+  const empty = document.getElementById('notes-empty');
+  if (!S.notes.length) { el.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  el.innerHTML = S.notes.map(n=>`
+    <div class="note-card">
+      <div class="note-color-bar" style="background:${n.color}"></div>
+      <div class="note-title">${n.title}</div>
+      ${n.body?`<div class="note-preview">${n.body.substring(0,100)}${n.body.length>100?'...':''}</div>`:''}
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="note-date">${n.date}</div>
+        <span onclick="deleteNote(${n.id})" style="color:var(--text3);opacity:0.5;cursor:pointer;font-size:0.8rem">✕</span>
+      </div>
+    </div>
+  `).join('');
+  setText('qs-notes', S.notes.length);
+}
+
+function deleteNote(id) {
+  S.notes = S.notes.filter(x=>x.id!==id);
+  save(); renderNotes();
+}
+
+// ═══════════════════════════════════════════════
+// RINGS + HOME STATS
+// ═══════════════════════════════════════════════
+function updateRings() {
+  const hDone = S.habits.filter(h=>h.done).length;
+  const hTotal = S.habits.length;
+  const tDone = S.tasks.filter(t=>t.done).length;
+  const tTotal = S.tasks.length;
+  const wPct = S.health.water / 8;
+  const C = 138.2;
+  const maxStreak = S.habits.length ? Math.max(...S.habits.map(h=>h.streak)) : 0;
+
+  // Safe update helper
+  const setText = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+
+  setRing('r-habits', hTotal ? hDone/hTotal : 0, C);
+  setRing('r-tasks',  tTotal ? tDone/tTotal : 0, C);
+  setRing('r-water',  wPct, C);
+
+  setText('rv-habits', hTotal ? Math.round(hDone/hTotal*100)+'%' : '0%');
+  setText('rv-tasks',  tTotal ? Math.round(tDone/tTotal*100)+'%' : '0%');
+  setText('rv-water',  Math.round(wPct*100)+'%');
+  setText('qs-streak', maxStreak);
+  setText('qs-notes',  S.notes.length);
+  setText('qs-sleep',  S.health.sleep ? S.health.sleep+'h' : '--');
+}
+
+function setRing(id, pct, C) {
+  const el = document.getElementById(id);
+  if (el) el.style.strokeDashoffset = C - pct*C;
+}
+
+// ═══════════════════════════════════════════════
+// EXPORT
+// ═══════════════════════════════════════════════
+function exportData() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'izuyu-hone-backup-'+new Date().toISOString().split('T')[0]+'.json';
+  a.click();
+  showToast('Data exported ✓');
+}
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+// ═══════════════════════════════════════════════
+// BANNER SLIDESHOW
+// ═══════════════════════════════════════════════
+let bannerIndex = 0;
+let bannerAutoTimer = null;
+let bannerTouchStartX = 0;
+let bannerTouchStartY = 0;
+
+function renderBanner() {
+  if (!S.bannerImages) S.bannerImages = [];
+  const track = document.getElementById('banner-track');
+  const dots  = document.getElementById('banner-dots');
+  if (!track || !dots) return;
+
+  const imgs = S.bannerImages;
+
+  // Build slides
+  if (!imgs.length) {
+    track.innerHTML = `
+      <div class="banner-slide">
+        <div class="banner-slide-placeholder">
+          <span>🖼️</span>
+          Tap ＋ to upload photos
+        </div>
+      </div>`;
+    dots.innerHTML = '';
+    return;
+  }
+
+  track.innerHTML = imgs.map((src, i) => `
+    <div class="banner-slide">
+      <img src="${src}" alt="banner ${i+1}">
+      <button class="banner-slide-del" onclick="deleteBannerImage(${i})">✕</button>
+    </div>
+  `).join('');
+
+  // Dots
+  dots.innerHTML = imgs.map((_, i) =>
+    `<div class="banner-dot ${i===bannerIndex?'active':''}" onclick="goToBanner(${i})"></div>`
+  ).join('');
+
+  goToBanner(bannerIndex, false);
+  startBannerAuto();
+}
+
+function goToBanner(index, animate = true) {
+  if (!S.bannerImages || !S.bannerImages.length) return;
+  bannerIndex = ((index % S.bannerImages.length) + S.bannerImages.length) % S.bannerImages.length;
+  const track = document.getElementById('banner-track');
+  if (track) {
+    track.style.transition = animate ? 'transform 0.4s cubic-bezier(0.4,0,0.2,1)' : 'none';
+    track.style.transform = `translateX(-${bannerIndex * 100}%)`;
+  }
+  document.querySelectorAll('.banner-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === bannerIndex);
+  });
+}
+
+function startBannerAuto() {
+  if (bannerAutoTimer) clearInterval(bannerAutoTimer);
+  if (!S.bannerImages || S.bannerImages.length <= 1) return;
+  bannerAutoTimer = setInterval(() => goToBanner(bannerIndex + 1), 4000);
+}
+
+function uploadBannerImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (!S.bannerImages) S.bannerImages = [];
+  if (S.bannerImages.length >= 7) { showToast('Max 7 photos reached!'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    S.bannerImages.push(e.target.result);
+    bannerIndex = S.bannerImages.length - 1;
+    save(); renderBanner(); showToast('Photo added ✓');
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+function deleteBannerImage(i) {
+  S.bannerImages.splice(i, 1);
+  bannerIndex = Math.max(0, bannerIndex - 1);
+  save(); renderBanner(); showToast('Photo removed ✓');
+}
+
+// Touch swipe support
+document.addEventListener('DOMContentLoaded', () => {
+  const wrap = document.querySelector('.banner-wrap');
+  if (!wrap) return;
+  wrap.addEventListener('touchstart', e => {
+    bannerTouchStartX = e.touches[0].clientX;
+    bannerTouchStartY = e.touches[0].clientY;
+    if (bannerAutoTimer) clearInterval(bannerAutoTimer);
+  }, { passive: true });
+  wrap.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - bannerTouchStartX;
+    const dy = e.changedTouches[0].clientY - bannerTouchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+      dx < 0 ? goToBanner(bannerIndex + 1) : goToBanner(bannerIndex - 1);
+    }
+    startBannerAuto();
+  }, { passive: true });
+});
+
+// ═══════════════════════════════════════════════
+// APP UPDATER
+// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════
+// APP UPDATER
+// ═══════════════════════════════════════════════
+let pendingUpdateContent = null;
+
+function downloadUpdate() {
+  const url = $('update-url-input').value.trim();
+  if (!url) { showToast('Please paste an update link first!'); return; }
+
+  // Show progress
+  $('update-progress-box').style.display = 'block';
+  $('update-ready-box').style.display = 'none';
+  $('update-error-box').style.display = 'none';
+  setText('update-progress-text', 'Downloading update...');
+
+  fetch(url)
+    .then(r => {
+      if (!r.ok) throw new Error('Download failed');
+      setText('update-progress-text', 'Processing...');
+      return r.text();
+    })
+    .then(html => {
+      if (!html.includes('<!DOCTYPE') && !html.includes('<html')) {
+        throw new Error('Invalid update file');
+      }
+      pendingUpdateContent = html;
+      $('update-progress-box').style.display = 'none';
+      $('update-ready-box').style.display = 'block';
+      $('update-cancel-btn').style.display = 'block';
+      showToast('Update downloaded! ✅');
+    })
+    .catch(err => {
+      $('update-progress-box').style.display = 'none';
+      $('update-error-box').style.display = 'block';
+      setText('update-error-text', '❌ Failed: ' + err.message + '. Check the link and try again.');
+    });
+}
+
+function applyUpdate() {
+  if (!pendingUpdateContent) return;
+
+  const btn = document.querySelector('[onclick="applyUpdate()"]');
+  if (btn) { btn.textContent = '⏳ Saving update...'; btn.disabled = true; }
+
+  const req = indexedDB.open('IzuyuHoneDB', 1);
+  req.onupgradeneeded = e => e.target.result.createObjectStore('app');
+  req.onsuccess = e => {
+    const db = e.target.result;
+    const tx = db.transaction('app', 'readwrite');
+    tx.objectStore('app').put(pendingUpdateContent, 'latest_app');
+    tx.oncomplete = () => {
+      showToast('Update saved! Restarting... 🚀');
+      setTimeout(() => {
+        try {
+          const top = window.top || window.parent || window;
+          top.location.replace(top.location.href.split('?')[0] + '?updated=' + Date.now());
+        } catch(e) {
+          window.location.replace(window.location.href.split('?')[0] + '?updated=' + Date.now());
+        }
+      }, 1500);
+    };
+    tx.onerror = () => {
+      showToast('Save failed. Try again.');
+      if (btn) { btn.textContent = '🚀 Apply Update & Restart'; btn.disabled = false; }
+    };
+  };
+  req.onerror = () => {
+    showToast('Database error. Try again.');
+    if (btn) { btn.textContent = '🚀 Apply Update & Restart'; btn.disabled = false; }
+  };
+}
+
+function cancelUpdate() {
+  pendingUpdateContent = null;
+  $('update-ready-box').style.display = 'none';
+  $('update-error-box').style.display = 'none';
+  $('update-cancel-btn').style.display = 'none';
+  $('update-progress-box').style.display = 'none';
+  setVal('update-url-input', '');
+  showToast('Update cancelled');
+}
+
+// Show current version
+const storedVersion = localStorage.getItem('izuyu_version');
+if (storedVersion) setText('current-version', storedVersion);
+
+// ═══════════════════════════════════════════════
+// HOME WATER INTAKE
+// ═══════════════════════════════════════════════
+function addHomeWater(amount) {
+  if (!S.homeWater) S.homeWater = 0;
+  S.homeWater = Math.max(0, Math.round((S.homeWater + amount) * 100) / 100);
+  save(); renderHomeWater();
+  if (S.homeWater >= 2.0) showToast('Daily water goal reached! 💧');
+}
+
+function resetHomeWater() {
+  S.homeWater = 0;
+  save(); renderHomeWater();
+  showToast('Water reset ✓');
+}
+
+function renderHomeWater() {
+  if (!S.homeWater) S.homeWater = 0;
+  const liters  = S.homeWater.toFixed(1);
+  const glasses = Math.round(S.homeWater / 0.25);
+  const pct     = Math.min(Math.round(S.homeWater / 2.0 * 100), 100);
+
+  setText('home-water-liters',  liters);
+  setText('home-water-glasses', glasses);
+  setStyle('home-water-bar', 'width', pct + '%');
+}
+
+// ═══════════════════════════════════════════════
+// HOME TODO BOARD
+// ═══════════════════════════════════════════════
+function addTodo() {
+  const inp = $('todo-inp');
+  if (!inp) return;
+  const text = inp.value.trim();
+  if (!text) return;
+  if (!S.todos) S.todos = [];
+  S.todos.unshift({ id: Date.now(), text, done: false });
+  inp.value = '';
+  save(); renderTodos();
+}
+
+function toggleTodo(id) {
+  const t = S.todos.find(x => x.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  save(); renderTodos();
+  if (t.done) showToast('✓ Done!');
+}
+
+function deleteTodo(id) {
+  S.todos = S.todos.filter(x => x.id !== id);
+  save(); renderTodos();
+}
+
+function clearDoneTodos() {
+  if (!S.todos) return;
+  S.todos = S.todos.filter(t => !t.done);
+  save(); renderTodos(); showToast('Cleared done items ✓');
+}
+
+function renderTodos() {
+  if (!S.todos) S.todos = [];
+  const el    = $('todo-list');
+  const empty = $('todo-empty');
+  if (!el) return;
+  if (!S.todos.length) {
+    el.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+  el.innerHTML = S.todos.map(t => `
+    <div style="display:flex;align-items:center;gap:0.7rem;padding:0.6rem 0;border-bottom:1px solid var(--border);animation:fadeUp 0.2s ease">
+      <div onclick="toggleTodo(${t.id})"
+        style="width:22px;height:22px;border-radius:6px;border:2px solid ${t.done ? 'var(--green)' : 'var(--border2)'};
+        background:${t.done ? 'var(--green)' : 'transparent'};flex-shrink:0;cursor:pointer;
+        display:flex;align-items:center;justify-content:center;transition:all 0.2s">
+        ${t.done ? '<svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+      </div>
+      <span style="flex:1;font-size:0.85rem;${t.done ? 'color:var(--text3);text-decoration:line-through' : ''};cursor:pointer"
+        onclick="toggleTodo(${t.id})">${t.text}</span>
+      <span onclick="deleteTodo(${t.id})"
+        style="color:var(--text3);opacity:0.5;cursor:pointer;font-size:0.8rem;padding:2px 4px">✕</span>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+// ANIME LIST
+// ═══════════════════════════════════════════════
+let animeFilter = 'all';
+
+function addAnimeEntry() { openModal('anime-modal'); }
+
+function confirmAddAnime() {
+  const title  = document.getElementById('m-anime-title').value.trim();
+  const status = document.getElementById('m-anime-status').value;
+  if (!title) return;
+  if (!S.anime) S.anime = [];
+  S.anime.unshift({ id: Date.now(), title, status, cover: null, rating: 0 });
+  setVal('m-anime-title', '');
+  save(); closeModal('anime-modal'); renderAnime(); showToast('Anime added ✓');
+}
+
+function setAnimeRating(id, rating) {
+  const a = S.anime.find(x => x.id === id);
+  if (!a) return;
+  a.rating = rating;
+  save(); renderAnime();
+}
+
+function updateAnimeTitle(id, val) {
+  const a = S.anime.find(x => x.id === id);
+  if (!a) return;
+  a.title = val;
+  save();
+}
+
+function uploadAnimeCover(id, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const a = S.anime.find(x => x.id === id);
+    if (!a) return;
+    a.cover = e.target.result;
+    save(); renderAnime(); showToast('Cover uploaded ✓');
+  };
+  reader.readAsDataURL(file);
+}
+
+function deleteAnime(id) {
+  S.anime = S.anime.filter(x => x.id !== id);
+  save(); renderAnime();
+}
+
+function filterAnime(f, btn) {
+  animeFilter = f;
+  document.querySelectorAll('.af-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAnime();
+}
+
+function renderAnime() {
+  if (!S.anime) S.anime = [];
+  const grid  = document.getElementById('anime-grid');
+  const empty = document.getElementById('anime-empty');
+
+  const filtered = S.anime.filter(a => animeFilter === 'all' || a.status === animeFilter);
+
+  // Stats
+  setText('an-total', S.anime.length);
+  setText('an-watching', S.anime.filter(a => a.status === 'watching').length);
+  setText('an-done', S.anime.filter(a => a.status === 'completed').length);
+  const rated = S.anime.filter(a => a.rating > 0);
+  setText('an-avg', rated.length
+    ? (rated.reduce((s, a) => s + a.rating, 0) / rated.length).toFixed(1)
+    : '--');
+
+  if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  const statusLabel = { watching:'Watching', completed:'Completed', planned:'Planned', dropped:'Dropped' };
+  const statusClass = { watching:'status-watching', completed:'status-completed', planned:'status-planned', dropped:'status-dropped' };
+
+  grid.innerHTML = filtered.map(a => {
+    // Build stars 1-10
+    const stars = Array.from({length:10}, (_,i) => {
+      const filled = i < a.rating;
+      return `<button class="star-btn" onclick="setAnimeRating(${a.id},${i+1})" style="color:${filled ? '#f0b429' : 'var(--text3)'}">${filled ? '★' : '☆'}</button>`;
+    }).join('');
+
+    return `
+      <div class="anime-card">
+        <div class="anime-cover">
+          ${a.cover
+            ? `<img src="${a.cover}" alt="${a.title}">`
+            : `<div class="anime-cover-placeholder"><span>🎌</span>Tap to upload</div>`
+          }
+          <input type="file" accept="image/*" class="anime-cover-upload"
+            onchange="uploadAnimeCover(${a.id}, this)">
+          <div class="anime-status-badge ${statusClass[a.status]}">${statusLabel[a.status]}</div>
+        </div>
+        <div class="anime-info">
+          <input class="anime-title-inp" value="${a.title}"
+            placeholder="Anime title..."
+            onchange="updateAnimeTitle(${a.id}, this.value)">
+          <div class="anime-stars">
+            ${stars}
+            <span class="anime-score">${a.rating > 0 ? a.rating + '/10' : ''}</span>
+          </div>
+        </div>
+        <button class="anime-del" onclick="deleteAnime(${a.id})">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// RENDER ALL
+// ═══════════════════════════════════════════════
+function renderAll() {
+  renderHabits();
+  renderTasks();
+  renderGoals();
+  renderJournal();
+  renderFinance();
+  renderHealth();
+  renderNotes();
+  renderProfile();
+  renderAnime();
+  renderBanner();
+  renderTodos();
+  renderHomeWater();
+  updateRings();
+}
+
+// ═══════════════════════════════════════════════
+// RESTORE STATE
+// ═══════════════════════════════════════════════
+if (S.journal.text) setVal('journal-input', S.journal.text);
+if (S.journal.mood) {
+  const btn = document.querySelector(`.mood-opt[data-mood="${S.journal.mood}"]`);
+  if (btn) btn.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════════
+function saveProfile() {
+  const name = document.getElementById('edit-name').value.trim();
+  const bio  = document.getElementById('edit-bio').value.trim();
+  if (!S.profile) S.profile = {};
+  if (name) S.profile.name = name;
+  if (bio)  S.profile.bio  = bio;
+  if (!S.profile.joined) S.profile.joined = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  save(); renderProfile(); showToast('Profile saved ✓');
+}
+
+function uploadProfilePic(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    if (!S.profile) S.profile = {};
+    S.profile.pic = e.target.result;
+    save(); renderProfile(); showToast('Profile picture updated ✓');
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderProfile() {
+  if (!S.profile) S.profile = {};
+  const p = S.profile;
+  const initials = p.name ? p.name.split(' ').map(w=>w[0]).join('').toUpperCase().substring(0,2) : '?';
+
+  // Profile pic display
+  const picEl = document.getElementById('profile-pic-display');
+  if (p.pic) {
+    picEl.innerHTML = `<img src="${p.pic}" alt="profile">`;
+  } else {
+    picEl.textContent = initials;
+  }
+
+  // Topbar avatar
+  const avatarEl = document.getElementById('topbar-avatar');
+  if (p.pic) {
+    avatarEl.innerHTML = `<img src="${p.pic}" alt="profile" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+  } else {
+    avatarEl.textContent = initials;
+  }
+
+  setText('profile-name-display', p.name || 'Your Name');
+  setText('profile-bio-display', p.bio  || 'Tap edit to add your bio...');
+  setText('profile-joined', p.joined ? '✦ Member since ' + p.joined : '');
+
+  // Prefill edit fields
+  if (p.name) setVal('edit-name', p.name);
+  if (p.bio)  setVal('edit-bio', p.bio);
+
+  // Stats
+  const maxStreak = S.habits.length ? Math.max(...S.habits.map(h=>h.streak)) : 0;
+  setText('ps-habits', S.habits.length);
+  setText('ps-tasks', S.tasks.filter(t=>t.done).length);
+  setText('ps-streak', maxStreak);
+}
+
+renderAll();
+setTimeout(updateRings, 200);
+
+// ═══════════════════════════════════════════════
+// SERVICE WORKER — network first, always fresh
+// ═══════════════════════════════════════════════
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'izuyu-hone-v1.2';
+    self.addEventListener('install', e => {
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      // Delete all old caches so updates always load fresh
+      e.waitUntil(
+        caches.keys().then(keys =>
+          Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+        ).then(() => clients.claim())
+      );
+    });
+    self.addEventListener('fetch', e => {
+      // Network first — always try to get fresh version
+      // Only fall back to cache if offline
+      e.respondWith(
+        fetch(e.request, { cache: 'no-store' })
+          .then(res => res)
+          .catch(() => caches.match(e.request))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], {type: 'application/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl, {scope: '/'}).catch(() => {});
+
+  // Force update check every time app opens
+  navigator.serviceWorker.ready.then(reg => reg.update()).catch(() => {});
+}
+</script>
+</body>
+</html>
